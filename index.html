@@ -4,14 +4,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ゲーム企画科 20周年記念OB会</title>
-    
+
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- FontAwesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- LINE Seed JP Font -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/line-seed@1.0.0/line-seed.css">
-    
+
     <script>
         tailwind.config = {
             theme: {
@@ -36,7 +36,6 @@
         .custom-scrollbar::-webkit-scrollbar-track { background: rgba(241, 245, 249, 0.8); border-radius: 9999px; }
         .custom-scrollbar::-webkit-scrollbar-thumb { background: rgba(245, 158, 11, 0.4); border-radius: 9999px; }
 
-        /* 横フリック用ステージ */
         .photo-stage {
             touch-action: pan-y pinch-zoom;
             user-select: none;
@@ -65,14 +64,14 @@
     </header>
 
     <main class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 mt-10 space-y-12">
-        
-        <!-- ヒーロー＆開催日 -->
+
+        <!-- 1. ヒーロー＆開催日 -->
         <section class="text-center space-y-5">
             <h1 class="text-3xl sm:text-5xl font-black tracking-tight leading-tight">
                 <span class="block text-gradient-gold">あの日から20年。</span>
                 <span class="block text-slate-800 mt-2">またみんなで集まろう。</span>
             </h1>
-            
+
             <div class="pt-2 flex justify-center">
                 <div class="glass-panel-gold px-6 py-3.5 rounded-2xl inline-flex items-center gap-3 border border-amber-500/40">
                     <span class="text-xs font-bold text-amber-700 bg-amber-100 px-2.5 py-1 rounded-full">
@@ -83,7 +82,7 @@
             </div>
         </section>
 
-        <!-- 写真コーナー -->
+        <!-- 2. 写真コーナー -->
         <section id="photos" class="glass-panel-gold p-6 sm:p-8 rounded-3xl max-w-4xl mx-auto space-y-5">
             <div class="text-center border-b border-amber-500/30 pb-4">
                 <h2 class="text-2xl font-bold text-amber-600"><i class="fa-solid fa-images mr-1"></i> 写真コーナー</h2>
@@ -106,12 +105,9 @@
             <!-- 横フリック メインステージ -->
             <div class="relative bg-slate-100 rounded-2xl border border-slate-200 overflow-hidden">
                 <div id="photoViewport" class="overflow-hidden w-full p-4 sm:p-6">
-                    <div id="photoStage" class="photo-stage flex flex-col items-center justify-center">
-                        <!-- JSで描画 -->
-                    </div>
+                    <div id="photoStage" class="photo-stage flex flex-col items-center justify-center"></div>
                 </div>
 
-                <!-- 左右ナビゲーションボタン -->
                 <button type="button" id="prevPhotoBtn" onclick="prevPhoto()" aria-label="前の写真" class="flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white/90 hover:bg-white text-slate-800 shadow-md border border-slate-200 absolute left-2.5 sm:left-3 top-1/2 -translate-y-1/2 transition z-10">
                     <i class="fa-solid fa-chevron-left text-xs sm:text-sm"></i>
                 </button>
@@ -134,24 +130,18 @@
             </div>
 
             <!-- 横スクロール サムネイル一覧 -->
-            <div id="photoThumbStrip" class="flex gap-2 overflow-x-auto custom-scrollbar pb-2 pt-1">
-                <!-- JSで描画 -->
-            </div>
+            <div id="photoThumbStrip" class="flex gap-2 overflow-x-auto custom-scrollbar pb-2 pt-1"></div>
         </section>
 
-        <!-- パーティー表彰式 (横スクロール・スナップ対応・10部門・コメントなし) -->
+        <!-- 3. パーティー表彰式 -->
         <section id="ceremony" class="glass-panel-gold p-6 sm:p-8 rounded-3xl max-w-4xl mx-auto space-y-5">
             <div class="text-center border-b border-amber-500/30 pb-4">
                 <h2 class="text-2xl font-bold text-amber-600"><i class="fa-solid fa-trophy mr-1"></i> パーティー表彰式</h2>
                 <p class="text-xs text-slate-500 mt-1">横スクロールまたは上のタブ・左右ボタンで10部門を切り替えられます（写真タップで拡大）。</p>
             </div>
 
-            <!-- 10部門 横スクロール選択タブ -->
-            <div id="ceremonyNav" class="flex items-center gap-1.5 sm:gap-2 overflow-x-auto custom-scrollbar pb-1.5">
-                <!-- JSで描画 -->
-            </div>
+            <div id="ceremonyNav" class="flex items-center gap-1.5 sm:gap-2 overflow-x-auto custom-scrollbar pb-1.5"></div>
 
-            <!-- 枚数カウンター ＆ 左右送りボタン -->
             <div class="flex items-center justify-between px-1">
                 <span id="ceremonyCounter" class="text-xs font-bold text-amber-700 bg-amber-100 px-3 py-1 rounded-full">1 / 10 部門</span>
                 <div class="flex items-center gap-2">
@@ -165,13 +155,10 @@
                 </div>
             </div>
 
-            <!-- 横スクロール カードトラック -->
-            <div id="ceremonyContainer" onscroll="handleCeremonyScroll()" class="flex gap-4 overflow-x-auto snap-x snap-mandatory custom-scrollbar pb-2 scroll-smooth">
-                <!-- JSで描画 -->
-            </div>
+            <div id="ceremonyContainer" onscroll="handleCeremonyScroll()" class="flex gap-4 overflow-x-auto snap-x snap-mandatory custom-scrollbar pb-2 scroll-smooth"></div>
         </section>
 
-        <!-- 参加者一覧 (会社名なし) -->
+        <!-- 4. 参加者一覧 -->
         <section id="participants" class="glass-panel p-6 sm:p-8 rounded-3xl max-w-4xl mx-auto">
             <div class="flex justify-between items-center border-b border-amber-200 pb-3 mb-6">
                 <div class="flex items-center gap-2">
@@ -181,7 +168,6 @@
                 <div class="text-sm font-bold bg-slate-100 text-slate-700 px-3 py-1 rounded-lg border border-slate-200">計 <span id="participantCount" class="text-amber-600 text-lg">0</span> 名</div>
             </div>
 
-            <!-- 管理者用 追加フォーム (非表示) -->
             <div id="adminPanel" class="hidden bg-white p-4 rounded-xl border border-amber-300 mb-6 shadow-sm">
                 <div class="text-xs text-amber-600 font-bold mb-2"><i class="fa-solid fa-unlock"></i> 管理者モードON：参加者の追加</div>
                 <div class="flex flex-col sm:flex-row gap-2">
@@ -198,17 +184,14 @@
                 </select>
             </div>
 
-            <!-- 参加者グリッド -->
-            <div id="participantList" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">
-                <!-- JSで描画 -->
-            </div>
+            <div id="participantList" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3"></div>
             <p id="noParticipantMsg" class="text-center text-slate-500 text-sm py-8">現在登録されている参加者はいません。</p>
         </section>
 
-        <!-- 開催概要・諸注意 -->
+        <!-- 5. 開催概要・諸注意 -->
         <section id="info" class="glass-panel-gold p-6 sm:p-8 rounded-3xl space-y-6 max-w-4xl mx-auto">
             <h2 class="text-2xl font-bold text-slate-800 text-center border-b border-amber-500/30 pb-3">開催概要・ご案内</h2>
-            
+
             <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
                 <div class="space-y-5">
                     <div class="flex gap-4">
@@ -264,24 +247,22 @@
             </div>
         </section>
 
-        <!-- 会場マップ・座席表 -->
+        <!-- 6. 会場マップ・座席表 -->
         <section id="map" class="glass-panel p-6 sm:p-8 rounded-3xl max-w-4xl mx-auto">
             <h2 class="text-2xl font-bold text-amber-600 text-center mb-6"><i class="fa-solid fa-map"></i> 会場マップ・座席表</h2>
-            
-            <!-- メイン座席表 -->
+
             <div class="bg-white p-2 rounded-2xl border border-slate-200 shadow-sm flex justify-center mb-4">
                 <img src="./map.jpg" alt="座席表" class="w-full max-w-3xl h-auto rounded-xl">
             </div>
             <p class="text-sm text-slate-600 mt-2 mb-8 text-center font-bold">※電子タバコが喫煙可能な席は、「<span class="text-amber-600">1番、3番テーブル</span>」となります。</p>
 
-            <!-- 詳細版座席表 -->
             <h3 class="text-lg font-bold text-slate-700 text-center mb-4 border-t border-slate-200 pt-6">座席表（詳細版）</h3>
             <div class="bg-white p-2 rounded-2xl border border-slate-200 shadow-sm overflow-x-auto custom-scrollbar">
                 <img src="./map-details_2.png" alt="座席表詳細" class="w-full min-w-[800px] h-auto rounded-xl block mx-auto">
             </div>
         </section>
 
-        <!-- スケジュール -->
+        <!-- 7. 進行スケジュール -->
         <section id="schedule" class="glass-panel p-6 sm:p-8 rounded-3xl max-w-4xl mx-auto">
             <h2 class="text-2xl font-bold text-amber-600 text-center mb-8">進行スケジュール</h2>
             <div class="max-w-md mx-auto relative border-l-2 border-amber-300 pl-6 space-y-8">
@@ -317,7 +298,7 @@
 
     </main>
 
-    <!-- 写真拡大モーダル（ライトボックス） -->
+    <!-- 写真拡大モーダル -->
     <div id="lightboxModal" onclick="handleLightboxBackdropClick(event)" class="hidden fixed inset-0 z-50 bg-black/90 backdrop-blur-sm flex flex-col items-center justify-center p-4 select-none">
         <button type="button" onclick="closeLightbox()" aria-label="拡大を閉じる" class="fixed top-4 right-4 z-20 w-10 h-10 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center text-lg transition">
             <i class="fa-solid fa-xmark"></i>
@@ -350,10 +331,9 @@
         &copy; 2026 ゲーム企画科 20周年記念OB会
     </footer>
 
-    <!-- JS ロジック -->
     <script>
         // -----------------------
-        // 参加者一覧 (会社名削除版)
+        // 参加者一覧（会社名なし）
         // -----------------------
         let isAdmin = false;
         let participants = [];
@@ -442,12 +422,12 @@
             { gen: 0, name: "星川 崇" }
         ];
 
-        const DATA_VERSION = "v6_no_company";
+        const DATA_VERSION = "v7_clean";
 
         function loadParticipants() {
             try {
                 const savedVersion = localStorage.getItem('ob_data_version');
-                if(savedVersion !== DATA_VERSION) {
+                if (savedVersion !== DATA_VERSION) {
                     participants = defaultParticipants.map((p, i) => ({ id: Date.now() + i, gen: p.gen, name: p.name }));
                     localStorage.setItem('ob_participants', JSON.stringify(participants));
                     localStorage.setItem('ob_data_version', DATA_VERSION);
@@ -456,7 +436,6 @@
                     participants = saved ? JSON.parse(saved) : [];
                 }
             } catch (e) {
-                console.error("データ読み込みエラー、リセットします", e);
                 participants = defaultParticipants.map((p, i) => ({ id: Date.now() + i, gen: p.gen, name: p.name }));
                 localStorage.setItem('ob_participants', JSON.stringify(participants));
                 localStorage.setItem('ob_data_version', DATA_VERSION);
@@ -465,18 +444,18 @@
         }
 
         function toggleAdmin() {
-            if(isAdmin) {
+            if (isAdmin) {
                 isAdmin = false;
                 document.getElementById('adminPanel').classList.add('hidden');
                 renderParticipants();
                 return;
             }
             const pass = prompt("管理者パスワードを入力してください (ヒント: admin)");
-            if(pass === "admin") {
+            if (pass === "admin") {
                 isAdmin = true;
                 document.getElementById('adminPanel').classList.remove('hidden');
                 renderParticipants();
-            } else if(pass !== null) {
+            } else if (pass !== null) {
                 alert("パスワードが違います。");
             }
         }
@@ -484,9 +463,8 @@
         function addParticipant() {
             const gen = document.getElementById('partGen').value;
             const name = document.getElementById('partName').value.trim();
-            if(gen === '' || !name) return alert("期生と名前を入力してください");
-            
-            participants.push({ id: Date.now(), gen: parseInt(gen), name: name });
+            if (gen === '' || !name) return alert("期生と名前を入力してください");
+            participants.push({ id: Date.now(), gen: parseInt(gen, 10), name });
             document.getElementById('partGen').value = '';
             document.getElementById('partName').value = '';
             saveAndRenderPart();
@@ -494,15 +472,16 @@
 
         function editParticipant(id) {
             const target = participants.find(p => p.id === id);
+            if (!target) return;
             const newName = prompt("名前を編集:", target.name);
-            if(newName) {
+            if (newName) {
                 target.name = newName;
                 saveAndRenderPart();
             }
         }
 
         function deleteParticipant(id) {
-            if(confirm("削除しますか？")) {
+            if (confirm("削除しますか？")) {
                 participants = participants.filter(p => p.id !== id);
                 saveAndRenderPart();
             }
@@ -517,11 +496,11 @@
             const list = document.getElementById('participantList');
             const msg = document.getElementById('noParticipantMsg');
             const sortOrder = document.getElementById('sortSelect').value;
-            
+
             document.getElementById('participantCount').innerText = participants.length;
             list.innerHTML = '';
 
-            if(participants.length === 0) {
+            if (participants.length === 0) {
                 list.classList.add('hidden');
                 msg.classList.remove('hidden');
                 return;
@@ -529,9 +508,7 @@
             list.classList.remove('hidden');
             msg.classList.add('hidden');
 
-            const sorted = [...participants].sort((a, b) => {
-                return sortOrder === 'asc' ? a.gen - b.gen : b.gen - a.gen;
-            });
+            const sorted = [...participants].sort((a, b) => sortOrder === 'asc' ? a.gen - b.gen : b.gen - a.gen);
 
             sorted.forEach(p => {
                 const adminBtns = isAdmin ? `
@@ -540,9 +517,7 @@
                         <button onclick="deleteParticipant(${p.id})" class="text-red-500 hover:text-red-600"><i class="fa-solid fa-trash"></i></button>
                     </div>
                 ` : '';
-
-                let genLabel = p.gen + "期生";
-                if(p.gen === 0) genLabel = "教職員・ゲスト";
+                const genLabel = p.gen === 0 ? "教職員・ゲスト" : `${p.gen}期生`;
 
                 list.innerHTML += `
                     <div class="bg-white p-3 rounded-xl border border-slate-200 shadow-sm hover:border-amber-400 transition flex flex-col justify-between h-full">
@@ -557,7 +532,7 @@
         }
 
         // -----------------------
-        // 写真コーナー (現役時代: 実際のファイル名・拡張子完全一致リスト)
+        // 写真コーナー（直下配置 ./1.JPG 〜 ./31.jpeg 対応）
         // -----------------------
         const genkouItems = [
             { num: 1, file: "1.JPG", note: "1期生 はやとのメイド喫茶" },
@@ -596,40 +571,32 @@
                 customItems: genkouItems.map(item => ({
                     num: item.num,
                     title: `現役時代 #${item.num}`,
-                    src: `./photos/${item.file}`,
+                    src: `./${item.file}`,
                     note: item.note
                 }))
             },
             any: {
-                prefix: "./photos/any_",
+                prefix: "./any_",
                 ext: ".jpg",
                 label: "何でも写真",
                 totalCount: 50,
                 defaultNote: "OB・OGや先生方の自由投稿ショット。",
-                notes: {
-                    1: "卒業後もそれぞれのフィールドで活躍中の近況ショット。",
-                    2: "趣味や旅先など、自由気ままなオフの一コマ。"
-                }
+                notes: {}
             },
             party: {
-                prefix: "./photos/party_",
+                prefix: "./party_",
                 ext: ".jpg",
                 label: "パーティー当日",
                 totalCount: 50,
                 defaultNote: "20周年記念OB会 当日のスナップ！",
-                notes: {
-                    1: "20周年OB会スタート直後、会場が一気に盛り上がった場面！",
-                    2: "期を越えて笑い声が絶えなかった歓談タイム。"
-                }
+                notes: {}
             }
         };
 
         function buildPhotoList(cat) {
             const cfg = photoCategoryConfig[cat];
             if (!cfg) return [];
-            if (Array.isArray(cfg.customItems)) {
-                return cfg.customItems;
-            }
+            if (Array.isArray(cfg.customItems)) return cfg.customItems;
             return Array.from({ length: cfg.totalCount }, (_, i) => {
                 const num = i + 1;
                 const hasCustomNote = Object.prototype.hasOwnProperty.call(cfg.notes, num);
@@ -725,9 +692,7 @@
                 btn.classList.toggle('ring-amber-500', active);
                 btn.classList.toggle('opacity-100', active);
                 btn.classList.toggle('opacity-60', !active);
-                if (active) {
-                    btn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
-                }
+                if (active) btn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
             });
         }
 
@@ -758,59 +723,36 @@
             }
         }
 
-        function prevPhoto() {
-            goToPhoto(currentPhotoIndex - 1);
-        }
-
-        function nextPhoto() {
-            goToPhoto(currentPhotoIndex + 1);
-        }
+        function prevPhoto() { goToPhoto(currentPhotoIndex - 1); }
+        function nextPhoto() { goToPhoto(currentPhotoIndex + 1); }
 
         function initPhotoSwipe() {
             const viewport = document.getElementById('photoViewport');
             const stage = document.getElementById('photoStage');
-            let startX = 0;
-            let deltaX = 0;
-            let dragging = false;
+            let startX = 0, deltaX = 0, dragging = false;
 
-            const onStart = (x) => {
-                startX = x;
-                deltaX = 0;
-                dragging = true;
-                stage.style.transition = 'none';
-            };
-
-            const onMove = (x) => {
-                if (!dragging) return;
-                deltaX = x - startX;
-                stage.style.transform = `translateX(${deltaX * 0.6}px)`;
-            };
-
+            const onStart = (x) => { startX = x; deltaX = 0; dragging = true; stage.style.transition = 'none'; };
+            const onMove = (x) => { if (!dragging) return; deltaX = x - startX; stage.style.transform = `translateX(${deltaX * 0.6}px)`; };
             const onEnd = () => {
                 if (!dragging) return;
                 dragging = false;
                 stage.style.transition = 'transform 0.25s cubic-bezier(0.22, 1, 0.36, 1)';
                 stage.style.transform = 'translateX(0px)';
-
                 const threshold = (viewport.clientWidth || 300) * 0.16;
-                if (deltaX < -threshold) {
-                    nextPhoto();
-                } else if (deltaX > threshold) {
-                    prevPhoto();
-                }
+                if (deltaX < -threshold) nextPhoto();
+                else if (deltaX > threshold) prevPhoto();
             };
 
             viewport.addEventListener('touchstart', (e) => onStart(e.touches[0].clientX), { passive: true });
             viewport.addEventListener('touchmove', (e) => onMove(e.touches[0].clientX), { passive: true });
             viewport.addEventListener('touchend', onEnd);
-
             viewport.addEventListener('mousedown', (e) => onStart(e.clientX));
             window.addEventListener('mousemove', (e) => onMove(e.clientX));
             window.addEventListener('mouseup', onEnd);
         }
 
         // -----------------------
-        // 写真拡大モーダル（ライトボックス）
+        // 拡大モーダル
         // -----------------------
         let lightboxGalleryMode = false;
 
@@ -857,35 +799,21 @@
         }
 
         function closeLightbox() {
-            const modal = document.getElementById('lightboxModal');
-            modal.classList.add('hidden');
+            document.getElementById('lightboxModal').classList.add('hidden');
             document.body.style.overflow = '';
             lightboxGalleryMode = false;
         }
 
         function handleLightboxBackdropClick(e) {
-            if (e.target.id === 'lightboxModal') {
-                closeLightbox();
-            }
+            if (e.target.id === 'lightboxModal') closeLightbox();
         }
 
         function initLightboxControls() {
             const stage = document.getElementById('lightboxStage');
-            let lbStartX = 0;
-            let lbDeltaX = 0;
-            let lbDragging = false;
+            let lbStartX = 0, lbDeltaX = 0, lbDragging = false;
 
-            stage.addEventListener('touchstart', (e) => {
-                lbStartX = e.touches[0].clientX;
-                lbDeltaX = 0;
-                lbDragging = true;
-            }, { passive: true });
-
-            stage.addEventListener('touchmove', (e) => {
-                if (!lbDragging) return;
-                lbDeltaX = e.touches[0].clientX - lbStartX;
-            }, { passive: true });
-
+            stage.addEventListener('touchstart', (e) => { lbStartX = e.touches[0].clientX; lbDeltaX = 0; lbDragging = true; }, { passive: true });
+            stage.addEventListener('touchmove', (e) => { if (!lbDragging) return; lbDeltaX = e.touches[0].clientX - lbStartX; }, { passive: true });
             stage.addEventListener('touchend', () => {
                 if (!lbDragging) return;
                 lbDragging = false;
@@ -895,8 +823,7 @@
             });
 
             document.addEventListener('keydown', (e) => {
-                const modal = document.getElementById('lightboxModal');
-                if (modal.classList.contains('hidden')) return;
+                if (document.getElementById('lightboxModal').classList.contains('hidden')) return;
                 if (e.key === 'Escape') closeLightbox();
                 if (lightboxGalleryMode && e.key === 'ArrowRight') lightboxStep(1);
                 if (lightboxGalleryMode && e.key === 'ArrowLeft') lightboxStep(-1);
@@ -904,7 +831,7 @@
         }
 
         // -----------------------
-        // パーティー表彰式 (横スクロール・スナップ対応・10部門・コメントなし)
+        // パーティー表彰式
         // -----------------------
         const ceremonyAwardsList = [
             "TopOfGoldenAge",
@@ -926,9 +853,9 @@
                 num,
                 awardName,
                 recipient: "受賞者名（〇期生）",
-                hypeImg: `./photos/ceremony_hype_${num}.jpg`,
+                hypeImg: `./ceremony_hype_${num}.jpg`,
                 hypeCaption: "発表直前！会場のボルテージが最高潮に",
-                awardImg: `./photos/ceremony_award_${num}.jpg`,
+                awardImg: `./ceremony_award_${num}.jpg`,
                 awardCaption: "表彰の瞬間！大きな拍手に包まれました"
             };
         });
@@ -946,4 +873,132 @@
             if (!container) return;
             const clamped = Math.max(0, Math.min(index, ceremonyData.length - 1));
             const targetCard = document.getElementById(`card-ceremony_${clamped + 1}`);
-            if (
+            if (targetCard) {
+                container.scrollTo({ left: targetCard.offsetLeft - container.offsetLeft, behavior: 'smooth' });
+            }
+            currentCeremonyIndex = clamped;
+            updateCeremonyIndicator();
+        }
+
+        function stepCeremony(delta) { goToCeremonyIndex(currentCeremonyIndex + delta); }
+
+        function handleCeremonyScroll() {
+            const container = document.getElementById('ceremonyContainer');
+            if (!container) return;
+            let closestIdx = 0, minDiff = Infinity;
+            ceremonyData.forEach((item, idx) => {
+                const card = document.getElementById(`card-${item.id}`);
+                if (!card) return;
+                const diff = Math.abs((card.offsetLeft - container.offsetLeft) - container.scrollLeft);
+                if (diff < minDiff) { minDiff = diff; closestIdx = idx; }
+            });
+            if (closestIdx !== currentCeremonyIndex) {
+                currentCeremonyIndex = closestIdx;
+                updateCeremonyIndicator();
+            }
+        }
+
+        function updateCeremonyIndicator() {
+            const counter = document.getElementById('ceremonyCounter');
+            if (counter) counter.innerText = `${currentCeremonyIndex + 1} / ${ceremonyData.length} 部門`;
+
+            const prevBtn = document.getElementById('ceremonyPrevBtn');
+            const nextBtn = document.getElementById('ceremonyNextBtn');
+            if (prevBtn) { prevBtn.disabled = currentCeremonyIndex === 0; prevBtn.classList.toggle('opacity-40', currentCeremonyIndex === 0); }
+            if (nextBtn) { nextBtn.disabled = currentCeremonyIndex === ceremonyData.length - 1; nextBtn.classList.toggle('opacity-40', currentCeremonyIndex === ceremonyData.length - 1); }
+
+            document.querySelectorAll('.ceremony-nav-btn').forEach((btn, idx) => {
+                const active = idx === currentCeremonyIndex;
+                btn.className = active
+                    ? "ceremony-nav-btn shrink-0 px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold bg-amber-500 text-white shadow-sm transition"
+                    : "ceremony-nav-btn shrink-0 px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold bg-white text-slate-700 border border-amber-200 hover:bg-amber-50 hover:border-amber-400 transition shadow-sm";
+                if (active) btn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+            });
+        }
+
+        function openCeremonyLightbox(id) {
+            const item = ceremonyData.find(d => d.id === id);
+            if (!item) return;
+            const isHype = (ceremonyViewState[id] || 'hype') === 'hype';
+            openLightbox(isHype ? item.hypeImg : item.awardImg, `${item.awardName} - ${item.recipient}`, isHype ? item.hypeCaption : item.awardCaption, false);
+        }
+
+        function renderCeremonyNav() {
+            const nav = document.getElementById('ceremonyNav');
+            if (!nav) return;
+            nav.innerHTML = ceremonyData.map((item, idx) => `
+                <button type="button" onclick="goToCeremonyIndex(${idx})" class="ceremony-nav-btn shrink-0 px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold ${idx === currentCeremonyIndex ? 'bg-amber-500 text-white shadow-sm' : 'bg-white text-slate-700 border border-amber-200 hover:bg-amber-50 hover:border-amber-400 shadow-sm'} transition">
+                    <span class="${idx === currentCeremonyIndex ? 'text-white/90' : 'text-amber-600'} mr-1">#${item.num}</span>${item.awardName}
+                </button>
+            `).join('');
+        }
+
+        function renderCeremony() {
+            const container = document.getElementById('ceremonyContainer');
+            if (!container) return;
+
+            container.innerHTML = ceremonyData.map((item) => {
+                const mode = ceremonyViewState[item.id] || 'hype';
+                const isHype = mode === 'hype';
+                const currentImg = isHype ? item.hypeImg : item.awardImg;
+                const currentCap = isHype ? item.hypeCaption : item.awardCaption;
+
+                return `
+                    <div id="card-${item.id}" class="w-full shrink-0 snap-center bg-white rounded-2xl border border-amber-200 shadow-sm p-5 sm:p-6 space-y-5">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-3">
+                            <div>
+                                <div class="flex items-center gap-2 flex-wrap">
+                                    <span class="text-[11px] font-bold text-white bg-amber-500 px-2 py-0.5 rounded-full">AWARD #${item.num}</span>
+                                    <span class="text-xs sm:text-sm font-black text-amber-700 bg-amber-100 px-2.5 py-0.5 rounded-full">
+                                        <i class="fa-solid fa-crown mr-1"></i>${item.awardName}
+                                    </span>
+                                </div>
+                                <h3 class="text-lg font-bold text-slate-800 mt-1.5">${item.recipient}</h3>
+                            </div>
+                            <div class="flex gap-2 shrink-0">
+                                <button type="button" onclick="setCeremonyPhotoMode('${item.id}', 'hype')" class="px-3 py-1.5 rounded-lg text-xs font-bold transition ${isHype ? 'bg-amber-500 text-white shadow-sm' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'}">
+                                    <i class="fa-solid fa-fire mr-1"></i>盛り上がる前
+                                </button>
+                                <button type="button" onclick="setCeremonyPhotoMode('${item.id}', 'award')" class="px-3 py-1.5 rounded-lg text-xs font-bold transition ${!isHype ? 'bg-amber-500 text-white shadow-sm' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'}">
+                                    <i class="fa-solid fa-trophy mr-1"></i>表彰時写真
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="max-w-2xl mx-auto space-y-2">
+                            <div onclick="openCeremonyLightbox('${item.id}')" title="タップで拡大" class="aspect-[16/10] bg-slate-100 rounded-xl border border-slate-200 overflow-hidden flex items-center justify-center relative cursor-zoom-in group">
+                                <img src="${currentImg}" alt="${item.awardName}" class="w-full h-full object-contain group-hover:scale-[1.01] transition">
+                                <div class="hidden flex-col items-center justify-center text-center p-4 text-slate-400">
+                                    <i class="fa-regular fa-image text-3xl mb-1.5 text-amber-400"></i>
+                                    <div class="text-xs font-bold text-slate-600">${isHype ? '盛り上がる前画像' : '表彰時写真'}</div>
+                                    <div class="text-[11px] mt-0.5"><code>${currentImg}</code> を配置</div>
+                                </div>
+                                <span class="absolute bottom-2 right-2 bg-black/60 text-white text-[10px] font-bold px-2 py-0.5 rounded-full pointer-events-none">
+                                    <i class="fa-solid fa-magnifying-glass-plus mr-1"></i>拡大
+                                </span>
+                            </div>
+                            <p class="text-xs text-slate-500 text-center font-medium">${currentCap}</p>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            updateCeremonyIndicator();
+        }
+
+        // -----------------------
+        // 初期化
+        // -----------------------
+        window.addEventListener('DOMContentLoaded', () => {
+            loadParticipants();
+            updateCategoryBadges();
+            renderPhotoStage();
+            renderPhotoThumbs();
+            initPhotoSwipe();
+            initLightboxControls();
+            renderCeremonyNav();
+            renderCeremony();
+        });
+    </script>
+</body>
+</html>
