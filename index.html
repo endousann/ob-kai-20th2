@@ -123,11 +123,11 @@
             <!-- 枚数カウンター ＆ 番号ジャンプ -->
             <div class="flex flex-wrap items-center justify-between gap-2 px-1">
                 <div class="flex items-center gap-2">
-                    <span id="photoCounter" class="text-xs sm:text-sm font-bold text-amber-700 bg-amber-100 px-3 py-1 rounded-full">1 / 30</span>
+                    <span id="photoCounter" class="text-xs sm:text-sm font-bold text-amber-700 bg-amber-100 px-3 py-1 rounded-full">1 / 28</span>
                     <span class="text-[11px] text-slate-400 sm:hidden"><i class="fa-solid fa-arrows-left-right mr-1"></i>横フリック / タップで拡大</span>
                 </div>
                 <div class="flex items-center gap-1.5 text-xs">
-                    <label for="jumpPhotoInput" class="text-slate-500">番号指定:</label>
+                    <label for="jumpPhotoInput" class="text-slate-500">枚目指定:</label>
                     <input type="number" id="jumpPhotoInput" min="1" max="50" placeholder="1" class="w-16 bg-white border border-slate-300 rounded-lg px-2 py-1 text-center text-slate-800 outline-none focus:border-amber-400">
                     <button type="button" onclick="jumpToInputPhoto()" class="bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold px-2.5 py-1 rounded-lg transition">移動</button>
                 </div>
@@ -557,47 +557,48 @@
         }
 
         // -----------------------
-        // 写真コーナー (現役時代: ./photos/1.jpeg 〜 30.jpeg)
+        // 写真コーナー (現役時代: 実際のファイル名・拡張子完全一致リスト)
         // -----------------------
+        const genkouItems = [
+            { num: 1, file: "1.JPG", note: "1期生 はやとのメイド喫茶" },
+            { num: 2, file: "2.jpg", note: "チョークスリーパーで落とされたパイセンとは俺のこと" },
+            { num: 3, file: "3.jpg", note: "1期生 タカヒロとアベチエ CRGPの表彰式" },
+            { num: 4, file: "4.JPG", note: "1期生 ここからはじまった よく憶えてるよ" },
+            { num: 5, file: "5.jpeg", note: "20年の歴史のなかで1番のイケメン イタリアの種馬" },
+            { num: 6, file: "6.jpeg", note: "ジョー 洗脳中" },
+            { num: 7, file: "7.jpg", note: "この画像の違和感に気付いた瞬間の恐怖" },
+            { num: 9, file: "9.jpeg", note: "これはヤッてます" },
+            { num: 11, file: "11.JPG", note: "卒業旅行に海外へ行った初めての代" },
+            { num: 12, file: "12.JPG", note: "これほどの食い込みとこれほどのニヤけ顔があるだろうか" },
+            { num: 13, file: "13.jpg", note: "卒業式後の呑み会はもうできないかなー" },
+            { num: 14, file: "14.jpg", note: "８期生 坊ちゃんみたいなおっさんです" },
+            { num: 15, file: "15.jpeg", note: "ほぼ雑魚です" },
+            { num: 16, file: "16.jpg", note: "やめろ！！産まれるぞ！" },
+            { num: 17, file: "17.jpg", note: "なんだ久保の代か" },
+            { num: 18, file: "18.jpg", note: "また女装かよ。" },
+            { num: 19, file: "19.jpg", note: "松葉小さかったな、、" },
+            { num: 20, file: "20.jpg", note: "かったどー" },
+            { num: 21, file: "21.jpg", note: "ゲーはーの床屋です" },
+            { num: 22, file: "22.jpg", note: "ああオリベさんですね" },
+            { num: 23, file: "23.jpg", note: "ホームレスの炊き出し中です" },
+            { num: 24, file: "24.jpeg", note: "なんだ久保か" },
+            { num: 25, file: "25.jpeg", note: "ライバルはやっぱり3人だな" },
+            { num: 26, file: "26.jpg", note: "卒業式で俺が写真撮るの珍しいな" },
+            { num: 27, file: "27.jpg", note: "村井デブだな。サンドウィッチマンか" },
+            { num: 29, file: "29.jpg", note: "木内じゃね" },
+            { num: 30, file: "30.jpg", note: "さてこの中にはMVPが何人いるでしょう？" },
+            { num: 31, file: "31.jpeg", note: "" }
+        ];
+
         const photoCategoryConfig = {
             genkou: {
-                prefix: "./photos/",
-                ext: ".jpeg",
                 label: "現役時代",
-                totalCount: 30,
-                defaultNote: "",
-                notes: {
-                    1: "1期生 はやとのメイド喫茶",
-                    2: "チョークスリーパーで落とされたパイセンとは俺のこと",
-                    3: "1期生 タカヒロとアベチエ CRGPの表彰式",
-                    4: "1期生 ここからはじまった よく憶えてるよ",
-                    5: "20年の歴史のなかで1番のイケメン イタリアの種馬",
-                    6: "ジョー 洗脳中",
-                    7: "この画像の違和感に気付いた瞬間の恐怖",
-                    8: "",
-                    9: "これはヤッてます",
-                    10: "",
-                    11: "卒業旅行に海外へ行った初めての代",
-                    12: "これほどの食い込みとこれほどのニヤけ顔があるだろうか",
-                    13: "卒業式後の呑み会はもうできないかなー",
-                    14: "８期生 坊ちゃんみたいなおっさんです",
-                    15: "ほぼ雑魚です",
-                    16: "やめろ！！産まれるぞ！",
-                    17: "なんだ久保の代か",
-                    18: "また女装かよ。",
-                    19: "松葉小さかったな、、",
-                    20: "かったどー",
-                    21: "ゲーはーの床屋です",
-                    22: "ああオリベさんですね",
-                    23: "ホームレスの炊き出し中です",
-                    24: "なんだ久保か",
-                    25: "ライバルはやっぱり3人だな",
-                    26: "卒業式で俺が写真撮るの珍しいな",
-                    27: "村井デブだな。サンドウィッチマンか",
-                    28: "雑魚どもpart2",
-                    29: "木内じゃね",
-                    30: "さてこの中にはMVPが何人いるでしょう？"
-                }
+                customItems: genkouItems.map(item => ({
+                    num: item.num,
+                    title: `現役時代 #${item.num}`,
+                    src: `./photos/${item.file}`,
+                    note: item.note
+                }))
             },
             any: {
                 prefix: "./photos/any_",
@@ -626,6 +627,9 @@
         function buildPhotoList(cat) {
             const cfg = photoCategoryConfig[cat];
             if (!cfg) return [];
+            if (Array.isArray(cfg.customItems)) {
+                return cfg.customItems;
+            }
             return Array.from({ length: cfg.totalCount }, (_, i) => {
                 const num = i + 1;
                 const hasCustomNote = Object.prototype.hasOwnProperty.call(cfg.notes, num);
@@ -942,153 +946,4 @@
             if (!container) return;
             const clamped = Math.max(0, Math.min(index, ceremonyData.length - 1));
             const targetCard = document.getElementById(`card-ceremony_${clamped + 1}`);
-            if (targetCard) {
-                container.scrollTo({
-                    left: targetCard.offsetLeft - container.offsetLeft,
-                    behavior: 'smooth'
-                });
-            }
-            currentCeremonyIndex = clamped;
-            updateCeremonyIndicator();
-        }
-
-        function stepCeremony(delta) {
-            goToCeremonyIndex(currentCeremonyIndex + delta);
-        }
-
-        function handleCeremonyScroll() {
-            const container = document.getElementById('ceremonyContainer');
-            if (!container) return;
-            const cards = ceremonyData.map(item => document.getElementById(`card-${item.id}`));
-            let closestIdx = 0;
-            let minDiff = Infinity;
-            cards.forEach((card, idx) => {
-                if (!card) return;
-                const diff = Math.abs((card.offsetLeft - container.offsetLeft) - container.scrollLeft);
-                if (diff < minDiff) {
-                    minDiff = diff;
-                    closestIdx = idx;
-                }
-            });
-            if (closestIdx !== currentCeremonyIndex) {
-                currentCeremonyIndex = closestIdx;
-                updateCeremonyIndicator();
-            }
-        }
-
-        function updateCeremonyIndicator() {
-            const counter = document.getElementById('ceremonyCounter');
-            if (counter) {
-                counter.innerText = `${currentCeremonyIndex + 1} / ${ceremonyData.length} 部門`;
-            }
-
-            const prevBtn = document.getElementById('ceremonyPrevBtn');
-            const nextBtn = document.getElementById('ceremonyNextBtn');
-            if (prevBtn) {
-                prevBtn.disabled = currentCeremonyIndex === 0;
-                prevBtn.classList.toggle('opacity-40', currentCeremonyIndex === 0);
-            }
-            if (nextBtn) {
-                nextBtn.disabled = currentCeremonyIndex === ceremonyData.length - 1;
-                nextBtn.classList.toggle('opacity-40', currentCeremonyIndex === ceremonyData.length - 1);
-            }
-
-            document.querySelectorAll('.ceremony-nav-btn').forEach((btn, idx) => {
-                const active = idx === currentCeremonyIndex;
-                btn.className = active
-                    ? "ceremony-nav-btn shrink-0 px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold bg-amber-500 text-white shadow-sm transition"
-                    : "ceremony-nav-btn shrink-0 px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold bg-white text-slate-700 border border-amber-200 hover:bg-amber-50 hover:border-amber-400 transition shadow-sm";
-                if (active) {
-                    btn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
-                }
-            });
-        }
-
-        function openCeremonyLightbox(id) {
-            const item = ceremonyData.find(d => d.id === id);
-            if (!item) return;
-            const isHype = (ceremonyViewState[id] || 'hype') === 'hype';
-            const imgSrc = isHype ? item.hypeImg : item.awardImg;
-            const cap = isHype ? item.hypeCaption : item.awardCaption;
-            openLightbox(imgSrc, `${item.awardName} - ${item.recipient}`, cap, false);
-        }
-
-        function renderCeremonyNav() {
-            const nav = document.getElementById('ceremonyNav');
-            if (!nav) return;
-            nav.innerHTML = ceremonyData.map((item, idx) => `
-                <button type="button" onclick="goToCeremonyIndex(${idx})" class="ceremony-nav-btn shrink-0 px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold ${idx === currentCeremonyIndex ? 'bg-amber-500 text-white shadow-sm' : 'bg-white text-slate-700 border border-amber-200 hover:bg-amber-50 hover:border-amber-400 shadow-sm'} transition">
-                    <span class="${idx === currentCeremonyIndex ? 'text-white/90' : 'text-amber-600'} mr-1">#${item.num}</span>${item.awardName}
-                </button>
-            `).join('');
-        }
-
-        function renderCeremony() {
-            const container = document.getElementById('ceremonyContainer');
-            if (!container) return;
-
-            container.innerHTML = ceremonyData.map((item) => {
-                const mode = ceremonyViewState[item.id] || 'hype';
-                const isHype = mode === 'hype';
-                const currentImg = isHype ? item.hypeImg : item.awardImg;
-                const currentCap = isHype ? item.hypeCaption : item.awardCaption;
-
-                return `
-                    <div id="card-${item.id}" class="w-full shrink-0 snap-center bg-white rounded-2xl border border-amber-200 shadow-sm p-5 sm:p-6 space-y-5">
-                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-3">
-                            <div>
-                                <div class="flex items-center gap-2 flex-wrap">
-                                    <span class="text-[11px] font-bold text-white bg-amber-500 px-2 py-0.5 rounded-full">AWARD #${item.num}</span>
-                                    <span class="text-xs sm:text-sm font-black text-amber-700 bg-amber-100 px-2.5 py-0.5 rounded-full">
-                                        <i class="fa-solid fa-crown mr-1"></i>${item.awardName}
-                                    </span>
-                                </div>
-                                <h3 class="text-lg font-bold text-slate-800 mt-1.5">${item.recipient}</h3>
-                            </div>
-                            <div class="flex gap-2 shrink-0">
-                                <button type="button" onclick="setCeremonyPhotoMode('${item.id}', 'hype')" class="px-3 py-1.5 rounded-lg text-xs font-bold transition ${isHype ? 'bg-amber-500 text-white shadow-sm' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'}">
-                                    <i class="fa-solid fa-fire mr-1"></i>盛り上がる前
-                                </button>
-                                <button type="button" onclick="setCeremonyPhotoMode('${item.id}', 'award')" class="px-3 py-1.5 rounded-lg text-xs font-bold transition ${!isHype ? 'bg-amber-500 text-white shadow-sm' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'}">
-                                    <i class="fa-solid fa-trophy mr-1"></i>表彰時写真
-                                </button>
-                            </div>
-                        </div>
-
-                        <div class="max-w-2xl mx-auto space-y-2">
-                            <div onclick="openCeremonyLightbox('${item.id}')" title="タップで拡大" class="aspect-[16/10] bg-slate-100 rounded-xl border border-slate-200 overflow-hidden flex items-center justify-center relative cursor-zoom-in group">
-                                <img src="${currentImg}" alt="${item.awardName}" class="w-full h-full object-contain group-hover:scale-[1.01] transition">
-                                <div class="hidden flex-col items-center justify-center text-center p-4 text-slate-400">
-                                    <i class="fa-regular fa-image text-3xl mb-1.5 text-amber-400"></i>
-                                    <div class="text-xs font-bold text-slate-600">${isHype ? '盛り上がる前画像' : '表彰時写真'}</div>
-                                    <div class="text-[11px] mt-0.5"><code>${currentImg}</code> を配置</div>
-                                </div>
-                                <span class="absolute bottom-2 right-2 bg-black/60 text-white text-[10px] font-bold px-2 py-0.5 rounded-full pointer-events-none">
-                                    <i class="fa-solid fa-magnifying-glass-plus mr-1"></i>拡大
-                                </span>
-                            </div>
-                            <p class="text-xs text-slate-500 text-center font-medium">${currentCap}</p>
-                        </div>
-                    </div>
-                `;
-            }).join('');
-
-            updateCeremonyIndicator();
-        }
-
-        // -----------------------
-        // 初期化
-        // -----------------------
-        window.addEventListener('DOMContentLoaded', () => {
-            loadParticipants();
-            updateCategoryBadges();
-            renderPhotoStage();
-            renderPhotoThumbs();
-            initPhotoSwipe();
-            initLightboxControls();
-            renderCeremonyNav();
-            renderCeremony();
-        });
-    </script>
-</body>
-</html>
+            if (
