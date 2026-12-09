@@ -35,12 +35,13 @@
         .custom-scrollbar::-webkit-scrollbar { width: 6px; height: 6px; }
         .custom-scrollbar::-webkit-scrollbar-track { background: rgba(241, 245, 249, 0.8); border-radius: 9999px; }
         .custom-scrollbar::-webkit-scrollbar-thumb { background: rgba(245, 158, 11, 0.4); border-radius: 9999px; }
-        
-        /* 年表アコーディオン用アニメーション */
-        .timeline-content { max-height: 0; overflow: hidden; transition: max-height 0.3s ease-out, opacity 0.3s ease-out; opacity: 0; }
-        .timeline-content.open { max-height: 200px; opacity: 1; }
-        .timeline-year { transition: all 0.3s ease; }
-        .timeline-year.active { font-size: 1.5rem; color: #D97706; font-weight: 900; }
+
+        /* 横フリック用ステージ */
+        .photo-stage {
+            touch-action: pan-y pinch-zoom;
+            user-select: none;
+            transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+        }
     </style>
 </head>
 <body class="antialiased text-slate-800 pb-20 bg-slate-50">
@@ -52,47 +53,156 @@
                 <div class="w-8 h-8 rounded bg-gradient-to-br from-amber-400 to-amber-600 flex items-center justify-center font-black text-white shadow-lg text-sm">20th</div>
                 <div class="font-bold text-slate-800 tracking-wider text-sm sm:text-base">ゲーム企画科 OB会</div>
             </div>
-            <nav class="hidden md:flex gap-4 text-xs font-semibold">
+            <nav class="hidden md:flex gap-5 text-xs font-semibold">
+                <a href="#photos" class="text-slate-600 hover:text-amber-600 transition-colors">写真コーナー</a>
+                <a href="#ceremony" class="text-slate-600 hover:text-amber-600 transition-colors">表彰式</a>
+                <a href="#participants" class="text-slate-600 hover:text-amber-600 transition-colors">参加者</a>
                 <a href="#info" class="text-slate-600 hover:text-amber-600 transition-colors">概要</a>
                 <a href="#map" class="text-slate-600 hover:text-amber-600 transition-colors">座席表</a>
                 <a href="#schedule" class="text-slate-600 hover:text-amber-600 transition-colors">スケジュール</a>
-                <a href="#participants" class="text-slate-600 hover:text-amber-600 transition-colors">参加者</a>
-                <a href="#awards" class="text-slate-600 hover:text-amber-600 transition-colors">表彰</a>
-                <a href="#history" class="text-slate-600 hover:text-amber-600 transition-colors">歴史年表</a>
             </nav>
         </div>
     </header>
 
     <main class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 mt-10 space-y-12">
         
-        <!-- ヒーロー＆カウントダウン -->
-        <section class="text-center space-y-6">
+        <!-- ヒーロー＆開催日 -->
+        <section class="text-center space-y-5">
             <h1 class="text-3xl sm:text-5xl font-black tracking-tight leading-tight">
                 <span class="block text-gradient-gold">あの日から20年。</span>
                 <span class="block text-slate-800 mt-2">またみんなで集まろう。</span>
             </h1>
             
-            <div class="pt-4">
-                <div class="text-xs font-bold text-amber-600 mb-2 tracking-widest uppercase">開演まであと</div>
-                <div class="flex justify-center gap-2 sm:gap-4">
-                    <div class="glass-panel p-3 rounded-xl w-16 sm:w-20 border border-amber-500/30">
-                        <div id="cdDays" class="text-2xl sm:text-3xl font-black text-amber-600">00</div>
-                        <div class="text-[10px] text-slate-500 uppercase">Days</div>
-                    </div>
-                    <div class="glass-panel p-3 rounded-xl w-16 sm:w-20 border border-amber-500/30">
-                        <div id="cdHours" class="text-2xl sm:text-3xl font-black text-slate-800">00</div>
-                        <div class="text-[10px] text-slate-500 uppercase">Hours</div>
-                    </div>
-                    <div class="glass-panel p-3 rounded-xl w-16 sm:w-20 border border-amber-500/30">
-                        <div id="cdMins" class="text-2xl sm:text-3xl font-black text-slate-800">00</div>
-                        <div class="text-[10px] text-slate-500 uppercase">Minutes</div>
-                    </div>
-                    <div class="glass-panel p-3 rounded-xl w-16 sm:w-20 border border-amber-500/30">
-                        <div id="cdSecs" class="text-2xl sm:text-3xl font-black text-amber-600">00</div>
-                        <div class="text-[10px] text-slate-500 uppercase">Secs</div>
-                    </div>
+            <div class="pt-2 flex justify-center">
+                <div class="glass-panel-gold px-6 py-3.5 rounded-2xl inline-flex items-center gap-3 border border-amber-500/40">
+                    <span class="text-xs font-bold text-amber-700 bg-amber-100 px-2.5 py-1 rounded-full">
+                        <i class="fa-regular fa-calendar-check mr-1"></i>開催日
+                    </span>
+                    <span class="text-lg sm:text-2xl font-black text-slate-800 tracking-wide">2026年11月1日 (日)</span>
                 </div>
             </div>
+        </section>
+
+        <!-- 写真コーナー -->
+        <section id="photos" class="glass-panel-gold p-6 sm:p-8 rounded-3xl max-w-4xl mx-auto space-y-5">
+            <div class="text-center border-b border-amber-500/30 pb-4">
+                <h2 class="text-2xl font-bold text-amber-600"><i class="fa-solid fa-images mr-1"></i> 写真コーナー</h2>
+                <p class="text-xs text-slate-500 mt-1">写真をタップすると拡大表示できます。横フリックや下のサムネイルでも切り替え可能です。</p>
+            </div>
+
+            <!-- コーナー切替タブ -->
+            <div class="flex flex-wrap justify-center gap-2" role="tablist">
+                <button type="button" data-cat="genkou" onclick="switchPhotoCategory('genkou')" class="photo-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition bg-amber-500 text-white shadow-sm">
+                    <i class="fa-solid fa-graduation-cap mr-1"></i> 現役の時の写真 <span id="badge-genkou" class="ml-1 text-[10px] opacity-90"></span>
+                </button>
+                <button type="button" data-cat="any" onclick="switchPhotoCategory('any')" class="photo-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition bg-white text-slate-700 border border-slate-200 hover:border-amber-400">
+                    <i class="fa-solid fa-star mr-1"></i> 何でも写真 <span id="badge-any" class="ml-1 text-[10px] opacity-75"></span>
+                </button>
+                <button type="button" data-cat="party" onclick="switchPhotoCategory('party')" class="photo-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition bg-white text-slate-700 border border-slate-200 hover:border-amber-400">
+                    <i class="fa-solid fa-champagne-glasses mr-1"></i> パーティー当日の写真 <span id="badge-party" class="ml-1 text-[10px] opacity-75"></span>
+                </button>
+            </div>
+
+            <!-- 横フリック メインステージ -->
+            <div class="relative bg-slate-100 rounded-2xl border border-slate-200 overflow-hidden">
+                <div id="photoViewport" class="overflow-hidden w-full p-4 sm:p-6">
+                    <div id="photoStage" class="photo-stage flex flex-col items-center justify-center">
+                        <!-- JSで描画 -->
+                    </div>
+                </div>
+
+                <!-- 左右ナビゲーションボタン -->
+                <button type="button" id="prevPhotoBtn" onclick="prevPhoto()" aria-label="前の写真" class="flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white/90 hover:bg-white text-slate-800 shadow-md border border-slate-200 absolute left-2.5 sm:left-3 top-1/2 -translate-y-1/2 transition z-10">
+                    <i class="fa-solid fa-chevron-left text-xs sm:text-sm"></i>
+                </button>
+                <button type="button" id="nextPhotoBtn" onclick="nextPhoto()" aria-label="次の写真" class="flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white/90 hover:bg-white text-slate-800 shadow-md border border-slate-200 absolute right-2.5 sm:right-3 top-1/2 -translate-y-1/2 transition z-10">
+                    <i class="fa-solid fa-chevron-right text-xs sm:text-sm"></i>
+                </button>
+            </div>
+
+            <!-- 枚数カウンター ＆ 番号ジャンプ -->
+            <div class="flex flex-wrap items-center justify-between gap-2 px-1">
+                <div class="flex items-center gap-2">
+                    <span id="photoCounter" class="text-xs sm:text-sm font-bold text-amber-700 bg-amber-100 px-3 py-1 rounded-full">1 / 30</span>
+                    <span class="text-[11px] text-slate-400 sm:hidden"><i class="fa-solid fa-arrows-left-right mr-1"></i>横フリック / タップで拡大</span>
+                </div>
+                <div class="flex items-center gap-1.5 text-xs">
+                    <label for="jumpPhotoInput" class="text-slate-500">番号指定:</label>
+                    <input type="number" id="jumpPhotoInput" min="1" max="50" placeholder="1" class="w-16 bg-white border border-slate-300 rounded-lg px-2 py-1 text-center text-slate-800 outline-none focus:border-amber-400">
+                    <button type="button" onclick="jumpToInputPhoto()" class="bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold px-2.5 py-1 rounded-lg transition">移動</button>
+                </div>
+            </div>
+
+            <!-- 横スクロール サムネイル一覧 -->
+            <div id="photoThumbStrip" class="flex gap-2 overflow-x-auto custom-scrollbar pb-2 pt-1">
+                <!-- JSで描画 -->
+            </div>
+        </section>
+
+        <!-- パーティー表彰式 (横スクロール・スナップ対応・10部門・コメントなし) -->
+        <section id="ceremony" class="glass-panel-gold p-6 sm:p-8 rounded-3xl max-w-4xl mx-auto space-y-5">
+            <div class="text-center border-b border-amber-500/30 pb-4">
+                <h2 class="text-2xl font-bold text-amber-600"><i class="fa-solid fa-trophy mr-1"></i> パーティー表彰式</h2>
+                <p class="text-xs text-slate-500 mt-1">横スクロールまたは上のタブ・左右ボタンで10部門を切り替えられます（写真タップで拡大）。</p>
+            </div>
+
+            <!-- 10部門 横スクロール選択タブ -->
+            <div id="ceremonyNav" class="flex items-center gap-1.5 sm:gap-2 overflow-x-auto custom-scrollbar pb-1.5">
+                <!-- JSで描画 -->
+            </div>
+
+            <!-- 枚数カウンター ＆ 左右送りボタン -->
+            <div class="flex items-center justify-between px-1">
+                <span id="ceremonyCounter" class="text-xs font-bold text-amber-700 bg-amber-100 px-3 py-1 rounded-full">1 / 10 部門</span>
+                <div class="flex items-center gap-2">
+                    <span class="text-[11px] text-slate-400 sm:hidden"><i class="fa-solid fa-arrows-left-right mr-1"></i>横スクロール</span>
+                    <button type="button" id="ceremonyPrevBtn" onclick="stepCeremony(-1)" aria-label="前の部門" class="w-8 h-8 rounded-full bg-white hover:bg-amber-50 text-slate-700 border border-slate-200 shadow-sm flex items-center justify-center transition">
+                        <i class="fa-solid fa-chevron-left text-xs"></i>
+                    </button>
+                    <button type="button" id="ceremonyNextBtn" onclick="stepCeremony(1)" aria-label="次の部門" class="w-8 h-8 rounded-full bg-white hover:bg-amber-50 text-slate-700 border border-slate-200 shadow-sm flex items-center justify-center transition">
+                        <i class="fa-solid fa-chevron-right text-xs"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 横スクロール カードトラック -->
+            <div id="ceremonyContainer" onscroll="handleCeremonyScroll()" class="flex gap-4 overflow-x-auto snap-x snap-mandatory custom-scrollbar pb-2 scroll-smooth">
+                <!-- JSで描画 -->
+            </div>
+        </section>
+
+        <!-- 参加者一覧 (会社名なし) -->
+        <section id="participants" class="glass-panel p-6 sm:p-8 rounded-3xl max-w-4xl mx-auto">
+            <div class="flex justify-between items-center border-b border-amber-200 pb-3 mb-6">
+                <div class="flex items-center gap-2">
+                    <h2 class="text-2xl font-bold text-amber-600">参加者一覧</h2>
+                    <button onclick="toggleAdmin()" class="text-slate-400 hover:text-amber-500 transition" title="管理者モード切替"><i class="fa-solid fa-lock"></i></button>
+                </div>
+                <div class="text-sm font-bold bg-slate-100 text-slate-700 px-3 py-1 rounded-lg border border-slate-200">計 <span id="participantCount" class="text-amber-600 text-lg">0</span> 名</div>
+            </div>
+
+            <!-- 管理者用 追加フォーム (非表示) -->
+            <div id="adminPanel" class="hidden bg-white p-4 rounded-xl border border-amber-300 mb-6 shadow-sm">
+                <div class="text-xs text-amber-600 font-bold mb-2"><i class="fa-solid fa-unlock"></i> 管理者モードON：参加者の追加</div>
+                <div class="flex flex-col sm:flex-row gap-2">
+                    <input type="number" id="partGen" placeholder="期生(教職員は0)" class="w-full sm:w-36 bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-sm text-slate-800 outline-none focus:border-amber-400 focus:bg-white">
+                    <input type="text" id="partName" placeholder="名前" class="w-full bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-sm text-slate-800 outline-none focus:border-amber-400 focus:bg-white">
+                    <button onclick="addParticipant()" class="bg-amber-500 hover:bg-amber-600 text-white font-bold px-4 py-2 rounded-lg text-sm whitespace-nowrap shadow-sm">追加</button>
+                </div>
+            </div>
+
+            <div class="mb-4">
+                <select id="sortSelect" onchange="renderParticipants()" class="bg-white border border-slate-300 text-slate-700 text-xs rounded px-2 py-1 outline-none shadow-sm focus:border-amber-400">
+                    <option value="asc">期生: 古い順 (1期〜)</option>
+                    <option value="desc">期生: 新しい順 (〜20期)</option>
+                </select>
+            </div>
+
+            <!-- 参加者グリッド -->
+            <div id="participantList" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">
+                <!-- JSで描画 -->
+            </div>
+            <p id="noParticipantMsg" class="text-center text-slate-500 text-sm py-8">現在登録されている参加者はいません。</p>
         </section>
 
         <!-- 開催概要・諸注意 -->
@@ -167,7 +277,6 @@
             <!-- 詳細版座席表 -->
             <h3 class="text-lg font-bold text-slate-700 text-center mb-4 border-t border-slate-200 pt-6">座席表（詳細版）</h3>
             <div class="bg-white p-2 rounded-2xl border border-slate-200 shadow-sm overflow-x-auto custom-scrollbar">
-                <!-- スマートフォンでも表の幅が潰れないように min-w を指定しています -->
                 <img src="./map-details_2.png" alt="座席表詳細" class="w-full min-w-[800px] h-auto rounded-xl block mx-auto">
             </div>
         </section>
@@ -206,78 +315,35 @@
             </div>
         </section>
 
-        <!-- 参加者一覧 (名簿対応) -->
-        <section id="participants" class="glass-panel p-6 sm:p-8 rounded-3xl max-w-4xl mx-auto">
-            <div class="flex justify-between items-center border-b border-amber-200 pb-3 mb-6">
-                <div class="flex items-center gap-2">
-                    <h2 class="text-2xl font-bold text-amber-600">参加者一覧</h2>
-                    <button onclick="toggleAdmin()" class="text-slate-400 hover:text-amber-500 transition" title="管理者モード切替"><i class="fa-solid fa-lock"></i></button>
-                </div>
-                <div class="text-sm font-bold bg-slate-100 text-slate-700 px-3 py-1 rounded-lg border border-slate-200">計 <span id="participantCount" class="text-amber-600 text-lg">0</span> 名</div>
-            </div>
-
-            <!-- 管理者用 追加フォーム (非表示) -->
-            <div id="adminPanel" class="hidden bg-white p-4 rounded-xl border border-amber-300 mb-6 shadow-sm">
-                <div class="text-xs text-amber-600 font-bold mb-2"><i class="fa-solid fa-unlock"></i> 管理者モードON：参加者の追加</div>
-                <div class="flex flex-col sm:flex-row gap-2">
-                    <input type="number" id="partGen" placeholder="期生(教職員は0)" class="w-full sm:w-24 bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-sm text-slate-800 outline-none focus:border-amber-400 focus:bg-white">
-                    <input type="text" id="partName" placeholder="名前" class="w-full bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-sm text-slate-800 outline-none focus:border-amber-400 focus:bg-white">
-                    <input type="text" id="partCompany" placeholder="所属(任意)" class="w-full bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-sm text-slate-800 outline-none focus:border-amber-400 focus:bg-white">
-                    <button onclick="addParticipant()" class="bg-amber-500 hover:bg-amber-600 text-white font-bold px-4 py-2 rounded-lg text-sm whitespace-nowrap shadow-sm">追加</button>
-                </div>
-            </div>
-
-            <div class="mb-4">
-                <select id="sortSelect" onchange="renderParticipants()" class="bg-white border border-slate-300 text-slate-700 text-xs rounded px-2 py-1 outline-none shadow-sm focus:border-amber-400">
-                    <option value="asc">期生: 古い順 (1期〜)</option>
-                    <option value="desc">期生: 新しい順 (〜20期)</option>
-                </select>
-            </div>
-
-            <!-- 参加者グリッド -->
-            <div id="participantList" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">
-                <!-- JSで描画 -->
-            </div>
-            <p id="noParticipantMsg" class="text-center text-slate-500 text-sm py-8">現在登録されている参加者はいません。</p>
-        </section>
-
-        <!-- 20年間の表彰 -->
-        <section id="awards" class="glass-panel p-6 sm:p-8 rounded-3xl">
-            <h2 class="text-2xl font-bold text-amber-600 text-center mb-8"><i class="fa-solid fa-trophy"></i> 20年間の表彰</h2>
-            <div id="awardsContainer" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 sm:gap-6">
-                <!-- JSで描画 -->
-            </div>
-        </section>
-
-        <!-- 歴史年表 (アコーディオン) -->
-        <section id="history" class="glass-panel p-6 sm:p-8 rounded-3xl max-w-4xl mx-auto">
-            <h2 class="text-2xl font-bold text-amber-600 text-center mb-8"><i class="fa-solid fa-timeline"></i> 学科＆ゲーム業界 歴史年表</h2>
-            <div class="space-y-2" id="timelineContainer">
-                <!-- JSで描画 -->
-            </div>
-        </section>
-
-        <!-- 寄せ書きボード -->
-        <section class="glass-panel p-6 sm:p-8 rounded-3xl flex flex-col h-[600px] max-w-4xl mx-auto">
-            <h2 class="text-xl sm:text-2xl font-bold text-amber-600 mb-4 border-b border-amber-200 pb-3"><i class="fa-solid fa-champagne-glasses"></i> 20周年パーティーどうでしたか？？</h2>
-            <div id="messagesList" class="flex-1 overflow-y-auto custom-scrollbar pr-2 space-y-3 mb-4">
-                <!-- JSで描画 -->
-            </div>
-            
-            <div class="mt-auto bg-slate-100 p-4 rounded-2xl border border-slate-200 space-y-3 shadow-inner">
-                <div class="flex gap-2">
-                    <input type="text" id="msgGen" placeholder="期生 (例: 1)" class="w-20 sm:w-24 bg-white border border-slate-300 rounded-lg px-3 py-2 text-sm text-slate-800 focus:outline-none focus:border-amber-400 shadow-sm">
-                    <span class="flex items-center text-sm font-bold text-slate-500">期生</span>
-                    <input type="text" id="msgName" placeholder="お名前" class="flex-1 bg-white border border-slate-300 rounded-lg px-3 py-2 text-sm text-slate-800 focus:outline-none focus:border-amber-400 shadow-sm">
-                </div>
-                <div class="flex flex-col sm:flex-row gap-2">
-                    <input type="text" id="msgText" placeholder="ひとことメッセージを入力..." class="flex-1 bg-white border border-slate-300 rounded-lg px-4 py-3 text-sm text-slate-800 focus:outline-none focus:border-amber-400 transition-colors shadow-sm">
-                    <button onclick="addMessage()" class="bg-gradient-to-r from-amber-400 to-amber-500 text-white font-bold px-8 py-3 rounded-lg text-sm whitespace-nowrap shadow-md hover:brightness-105 transition">送信</button>
-                </div>
-            </div>
-        </section>
-
     </main>
+
+    <!-- 写真拡大モーダル（ライトボックス） -->
+    <div id="lightboxModal" onclick="handleLightboxBackdropClick(event)" class="hidden fixed inset-0 z-50 bg-black/90 backdrop-blur-sm flex flex-col items-center justify-center p-4 select-none">
+        <button type="button" onclick="closeLightbox()" aria-label="拡大を閉じる" class="fixed top-4 right-4 z-20 w-10 h-10 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center text-lg transition">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+
+        <div id="lightboxStage" class="w-full max-w-5xl flex flex-col items-center justify-center gap-3" style="touch-action: pan-y pinch-zoom;">
+            <div class="relative w-full flex items-center justify-center">
+                <button type="button" id="lbPrevBtn" onclick="event.stopPropagation(); lightboxStep(-1)" aria-label="前の写真" class="hidden sm:flex items-center justify-center w-11 h-11 rounded-full bg-white/15 hover:bg-white/25 text-white mr-3 shrink-0 transition">
+                    <i class="fa-solid fa-chevron-left"></i>
+                </button>
+
+                <div class="max-h-[75vh] max-w-full flex items-center justify-center overflow-hidden rounded-xl bg-black/40">
+                    <img id="lightboxImg" src="" alt="" class="max-h-[75vh] max-w-full w-auto h-auto object-contain rounded-xl shadow-2xl">
+                </div>
+
+                <button type="button" id="lbNextBtn" onclick="event.stopPropagation(); lightboxStep(1)" aria-label="次の写真" class="hidden sm:flex items-center justify-center w-11 h-11 rounded-full bg-white/15 hover:bg-white/25 text-white ml-3 shrink-0 transition">
+                    <i class="fa-solid fa-chevron-right"></i>
+                </button>
+            </div>
+
+            <div class="text-center max-w-2xl px-2 space-y-1">
+                <div id="lightboxMeta" class="text-xs font-bold text-amber-400"></div>
+                <p id="lightboxCaption" class="text-xs sm:text-sm text-slate-200 leading-relaxed"></p>
+            </div>
+        </div>
+    </div>
 
     <!-- フッター -->
     <footer class="text-center py-8 mt-10 text-xs text-slate-500">
@@ -287,119 +353,102 @@
     <!-- JS ロジック -->
     <script>
         // -----------------------
-        // カウントダウンロジック
-        // -----------------------
-        const eventDate = new Date('2026-11-01T19:00:00+09:00').getTime();
-        function updateCountdown() {
-            const now = new Date().getTime();
-            const diff = eventDate - now;
-            if (diff <= 0) return;
-            document.getElementById('cdDays').innerText = String(Math.floor(diff / (1000 * 60 * 60 * 24))).padStart(2, '0');
-            document.getElementById('cdHours').innerText = String(Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60))).padStart(2, '0');
-            document.getElementById('cdMins').innerText = String(Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60))).padStart(2, '0');
-            document.getElementById('cdSecs').innerText = String(Math.floor((diff % (1000 * 60)) / 1000)).padStart(2, '0');
-        }
-        setInterval(updateCountdown, 1000);
-        updateCountdown();
-
-        // -----------------------
-        // 参加者一覧 (名簿連動対応・エラー回避強化版)
+        // 参加者一覧 (会社名削除版)
         // -----------------------
         let isAdmin = false;
-        let participants = []; // { id, gen, name, company }
+        let participants = [];
 
         const defaultParticipants = [
-            { gen: 0, name: "村井 生", company: "日本電子専門学校" },
-            { gen: 1, name: "斉藤 隼人", company: "株式会社EXIT" },
-            { gen: 1, name: "高橋 隆広", company: "株式会社Blastrain" },
-            { gen: 3, name: "中村 明輝仁", company: "" },
-            { gen: 3, name: "﨑原 翔太郎", company: "" },
-            { gen: 3, name: "酒井 紀輝", company: "" },
-            { gen: 3, name: "田所 明", company: "株式会社エクストリーム" },
-            { gen: 4, name: "下川 拓也", company: "株式会社ハイド" },
-            { gen: 5, name: "西留 風雄", company: "株式会社アピリッツ" },
-            { gen: 5, name: "平野 大也", company: "株式会社TT" },
-            { gen: 5, name: "福田 郁弥", company: "株式会社エンターグラム" },
-            { gen: 6, name: "成嶋 大輔", company: "株式会社Colorful Palette" },
-            { gen: 6, name: "小野寺 翔也", company: "有限会社ラムダ・プランニング" },
-            { gen: 6, name: "丸形 研人", company: "" },
-            { gen: 7, name: "横浜 めぐみ", company: "" },
-            { gen: 7, name: "渡辺 悠馬", company: "株式会社ウィットワン" },
-            { gen: 7, name: "石井 翼", company: "" },
-            { gen: 7, name: "加山 圭", company: "株式会社EXIT" },
-            { gen: 7, name: "宇喜多 俊幸", company: "NHN PlayArt株式会社" },
-            { gen: 8, name: "じゅん", company: "株式会社カプコン" },
-            { gen: 8, name: "日沼 宗太郎", company: "" },
-            { gen: 8, name: "片平 武", company: "" },
-            { gen: 8, name: "玉置 憲斗", company: "株式会社baton" },
-            { gen: 8, name: "谷岡 諒一", company: "株式会社WFS" },
-            { gen: 8, name: "内藤 大貴", company: "株式会社サクセス" },
-            { gen: 8, name: "山本 拓実一成", company: "" },
-            { gen: 8, name: "SESTI ALBERTO", company: "Square Enix" },
-            { gen: 9, name: "佐々木 凜", company: "" },
-            { gen: 9, name: "浪岡 大", company: "ETHEREAL株式会社" },
-            { gen: 9, name: "真板 柚衣", company: "" },
-            { gen: 9, name: "佐藤 良哉", company: "(株)Aiming" },
-            { gen: 10, name: "千葉 美輝", company: "" },
-            { gen: 10, name: "菊地 翔", company: "" },
-            { gen: 10, name: "鈴木 泰治郎", company: "株式会社ユーフィクス" },
-            { gen: 10, name: "馬場 佑介", company: "株式会社ライデンフィルム" },
-            { gen: 10, name: "松葉 大輝", company: "株式会社インクデック" },
-            { gen: 11, name: "城 亮太朗", company: "" },
-            { gen: 11, name: "平野 将生", company: "ミスリル株式会社" },
-            { gen: 11, name: "長瀬 大樹", company: "8ing" },
-            { gen: 11, name: "べえ じょんはん", company: "KLab株式会社" },
-            { gen: 11, name: "西留 光希", company: "" },
-            { gen: 11, name: "中澤 拓海", company: "株式会社アッパーグラウンド" },
-            { gen: 12, name: "遠藤 雅也", company: "株式会社キャメロット" },
-            { gen: 12, name: "高山 宏輝", company: "株式会社フジネクステララボ" },
-            { gen: 12, name: "福澤 賢", company: "株式会社いくらなんでも" },
-            { gen: 12, name: "岩本 萌里", company: "" },
-            { gen: 12, name: "加藤 雄一朗", company: "株式会社アリカ" },
-            { gen: 12, name: "平本 柊那", company: "" },
-            { gen: 13, name: "キム ジュア", company: "株式会社kongstudios" },
-            { gen: 13, name: "木内 千暉", company: "株式会社Cygames" },
-            { gen: 13, name: "齋藤 優斗", company: "株式会社アッパーグラウンド" },
-            { gen: 13, name: "荒幡 拓以", company: "株式会社SHIFT" },
-            { gen: 13, name: "薛 恵美", company: "株式会社マトリックス" },
-            { gen: 14, name: "KIM JUNYOUNG", company: "株式会社ハイド" },
-            { gen: 14, name: "尾崎 駿理", company: "株式会社Aiming" },
-            { gen: 14, name: "石田 舞", company: "株式会社USEN NETWORKS" },
-            { gen: 14, name: "小松 丈留", company: "" },
-            { gen: 14, name: "岩井 優治", company: "" },
-            { gen: 14, name: "岩﨑 茂", company: "株式会社エンターグラム" },
-            { gen: 15, name: "油原 瑛斗", company: "" },
-            { gen: 15, name: "Mola Mattia", company: "株式会社NOIA" },
-            { gen: 15, name: "杉田 秀平", company: "株式会社ニュートン" },
-            { gen: 15, name: "今関 颯祐", company: "株式会社VOLZ" },
-            { gen: 15, name: "角田 エリック 勇貴", company: "株式会社エクスジール" },
-            { gen: 17, name: "大久保 恭平", company: "ug" },
-            { gen: 17, name: "目時 和太琉", company: "フィールズ株式会社" },
-            { gen: 17, name: "青木 廉", company: "株式会社スリーリングス" },
-            { gen: 18, name: "辻本 優妃奈", company: "株式会社アリカ" },
-            { gen: 18, name: "小林 美空", company: "株式会社アッパーグラウンド" },
-            { gen: 18, name: "眞木 暖翔", company: "株式会社スパイク・チュンソフト" },
-            { gen: 18, name: "平坂 龍暉", company: "株式会社 EXIT" },
-            { gen: 19, name: "遠藤 福久", company: "株式会社エンターグラム" },
-            { gen: 19, name: "佐々木 貴哉", company: "" },
-            { gen: 19, name: "小林 礼季", company: "" },
-            { gen: 20, name: "赤坂 宗一郎", company: "" },
-            { gen: 20, name: "岩下 晃大", company: "" },
-            { gen: 20, name: "須釜 颯也", company: "" },
-            { gen: 20, name: "唐澤 佑", company: "" },
-            { gen: 0, name: "水戸部 勉", company: "" },
-            { gen: 0, name: "岩村 有里子", company: "" },
-            { gen: 0, name: "星川 崇", company: "" }
+            { gen: 0, name: "村井 生" },
+            { gen: 1, name: "斉藤 隼人" },
+            { gen: 1, name: "高橋 隆広" },
+            { gen: 3, name: "中村 明輝仁" },
+            { gen: 3, name: "﨑原 翔太郎" },
+            { gen: 3, name: "酒井 紀輝" },
+            { gen: 3, name: "田所 明" },
+            { gen: 4, name: "下川 拓也" },
+            { gen: 5, name: "西留 風雄" },
+            { gen: 5, name: "平野 大也" },
+            { gen: 5, name: "福田 郁弥" },
+            { gen: 6, name: "成嶋 大輔" },
+            { gen: 6, name: "小野寺 翔也" },
+            { gen: 6, name: "丸形 研人" },
+            { gen: 7, name: "横浜 めぐみ" },
+            { gen: 7, name: "渡辺 悠馬" },
+            { gen: 7, name: "石井 翼" },
+            { gen: 7, name: "加山 圭" },
+            { gen: 7, name: "宇喜多 俊幸" },
+            { gen: 8, name: "じゅん" },
+            { gen: 8, name: "日沼 宗太郎" },
+            { gen: 8, name: "片平 武" },
+            { gen: 8, name: "玉置 憲斗" },
+            { gen: 8, name: "谷岡 諒一" },
+            { gen: 8, name: "内藤 大貴" },
+            { gen: 8, name: "山本 拓実一成" },
+            { gen: 8, name: "SESTI ALBERTO" },
+            { gen: 9, name: "佐々木 凜" },
+            { gen: 9, name: "浪岡 大" },
+            { gen: 9, name: "真板 柚衣" },
+            { gen: 9, name: "佐藤 良哉" },
+            { gen: 10, name: "千葉 美輝" },
+            { gen: 10, name: "菊地 翔" },
+            { gen: 10, name: "鈴木 泰治郎" },
+            { gen: 10, name: "馬場 佑介" },
+            { gen: 10, name: "松葉 大輝" },
+            { gen: 11, name: "城 亮太朗" },
+            { gen: 11, name: "平野 将生" },
+            { gen: 11, name: "長瀬 大樹" },
+            { gen: 11, name: "べえ じょんはん" },
+            { gen: 11, name: "西留 光希" },
+            { gen: 11, name: "中澤 拓海" },
+            { gen: 12, name: "遠藤 雅也" },
+            { gen: 12, name: "高山 宏輝" },
+            { gen: 12, name: "福澤 賢" },
+            { gen: 12, name: "岩本 萌里" },
+            { gen: 12, name: "加藤 雄一朗" },
+            { gen: 12, name: "平本 柊那" },
+            { gen: 13, name: "キム ジュア" },
+            { gen: 13, name: "木内 千暉" },
+            { gen: 13, name: "齋藤 優斗" },
+            { gen: 13, name: "荒幡 拓以" },
+            { gen: 13, name: "薛 恵美" },
+            { gen: 14, name: "KIM JUNYOUNG" },
+            { gen: 14, name: "尾崎 駿理" },
+            { gen: 14, name: "石田 舞" },
+            { gen: 14, name: "小松 丈留" },
+            { gen: 14, name: "岩井 優治" },
+            { gen: 14, name: "岩﨑 茂" },
+            { gen: 15, name: "油原 瑛斗" },
+            { gen: 15, name: "Mola Mattia" },
+            { gen: 15, name: "杉田 秀平" },
+            { gen: 15, name: "今関 颯祐" },
+            { gen: 15, name: "角田 エリック 勇貴" },
+            { gen: 17, name: "大久保 恭平" },
+            { gen: 17, name: "目時 和太琉" },
+            { gen: 17, name: "青木 廉" },
+            { gen: 18, name: "辻本 優妃奈" },
+            { gen: 18, name: "小林 美空" },
+            { gen: 18, name: "眞木 暖翔" },
+            { gen: 18, name: "平坂 龍暉" },
+            { gen: 19, name: "遠藤 福久" },
+            { gen: 19, name: "佐々木 貴哉" },
+            { gen: 19, name: "小林 礼季" },
+            { gen: 20, name: "赤坂 宗一郎" },
+            { gen: 20, name: "岩下 晃大" },
+            { gen: 20, name: "須釜 颯也" },
+            { gen: 20, name: "唐澤 佑" },
+            { gen: 0, name: "水戸部 勉" },
+            { gen: 0, name: "岩村 有里子" },
+            { gen: 0, name: "星川 崇" }
         ];
 
-        // データバージョンを更新（古いブラウザのキャッシュをクリアして新しい名簿を強制読み込み）
-        const DATA_VERSION = "v4_clean";
+        const DATA_VERSION = "v6_no_company";
 
         function loadParticipants() {
             try {
                 const savedVersion = localStorage.getItem('ob_data_version');
                 if(savedVersion !== DATA_VERSION) {
-                    participants = defaultParticipants.map((p, i) => ({ id: Date.now() + i, gen: p.gen, name: p.name, company: p.company }));
+                    participants = defaultParticipants.map((p, i) => ({ id: Date.now() + i, gen: p.gen, name: p.name }));
                     localStorage.setItem('ob_participants', JSON.stringify(participants));
                     localStorage.setItem('ob_data_version', DATA_VERSION);
                 } else {
@@ -408,7 +457,7 @@
                 }
             } catch (e) {
                 console.error("データ読み込みエラー、リセットします", e);
-                participants = defaultParticipants.map((p, i) => ({ id: Date.now() + i, gen: p.gen, name: p.name, company: p.company }));
+                participants = defaultParticipants.map((p, i) => ({ id: Date.now() + i, gen: p.gen, name: p.name }));
                 localStorage.setItem('ob_participants', JSON.stringify(participants));
                 localStorage.setItem('ob_data_version', DATA_VERSION);
             }
@@ -435,13 +484,11 @@
         function addParticipant() {
             const gen = document.getElementById('partGen').value;
             const name = document.getElementById('partName').value.trim();
-            const company = document.getElementById('partCompany').value.trim();
             if(gen === '' || !name) return alert("期生と名前を入力してください");
             
-            participants.push({ id: Date.now(), gen: parseInt(gen), name: name, company: company });
+            participants.push({ id: Date.now(), gen: parseInt(gen), name: name });
             document.getElementById('partGen').value = '';
             document.getElementById('partName').value = '';
-            document.getElementById('partCompany').value = '';
             saveAndRenderPart();
         }
 
@@ -482,7 +529,6 @@
             list.classList.remove('hidden');
             msg.classList.add('hidden');
 
-            // ソート
             const sorted = [...participants].sort((a, b) => {
                 return sortOrder === 'asc' ? a.gen - b.gen : b.gen - a.gen;
             });
@@ -498,14 +544,11 @@
                 let genLabel = p.gen + "期生";
                 if(p.gen === 0) genLabel = "教職員・ゲスト";
 
-                const companyHtml = p.company ? `<div class="text-[10px] text-slate-500 truncate mt-0.5" title="${p.company}"><i class="fa-regular fa-building mr-1"></i>${p.company}</div>` : '';
-
                 list.innerHTML += `
                     <div class="bg-white p-3 rounded-xl border border-slate-200 shadow-sm hover:border-amber-400 transition flex flex-col justify-between h-full">
                         <div>
                             <div class="text-[10px] font-bold text-amber-700 bg-amber-100 inline-block px-1.5 py-0.5 rounded mb-1">${genLabel}</div>
                             <div class="font-bold text-slate-800 text-sm truncate" title="${p.name}">${p.name}</div>
-                            ${companyHtml}
                         </div>
                         ${adminBtns}
                     </div>
@@ -514,157 +557,523 @@
         }
 
         // -----------------------
-        // 20年間の表彰 (10人分データ)
+        // 写真コーナー (現役時代: ./photos/1.jpeg 〜 30.jpeg)
         // -----------------------
-        const awardData = Array.from({length: 10}, (_, i) => ({
-            title: `アワード ${i + 1}`,
-            name: "受賞者のお名前",
-            gen: "?",
-            desc: "ここに表彰の理由や一言コメントが入ります。",
-            img: "https://via.placeholder.com/400x400.png?text=No+Image"
-        }));
+        const photoCategoryConfig = {
+            genkou: {
+                prefix: "./photos/",
+                ext: ".jpeg",
+                label: "現役時代",
+                totalCount: 30,
+                defaultNote: "",
+                notes: {
+                    1: "1期生 はやとのメイド喫茶",
+                    2: "チョークスリーパーで落とされたパイセンとは俺のこと",
+                    3: "1期生 タカヒロとアベチエ CRGPの表彰式",
+                    4: "1期生 ここからはじまった よく憶えてるよ",
+                    5: "20年の歴史のなかで1番のイケメン イタリアの種馬",
+                    6: "ジョー 洗脳中",
+                    7: "この画像の違和感に気付いた瞬間の恐怖",
+                    8: "",
+                    9: "これはヤッてます",
+                    10: "",
+                    11: "卒業旅行に海外へ行った初めての代",
+                    12: "これほどの食い込みとこれほどのニヤけ顔があるだろうか",
+                    13: "卒業式後の呑み会はもうできないかなー",
+                    14: "８期生 坊ちゃんみたいなおっさんです",
+                    15: "ほぼ雑魚です",
+                    16: "やめろ！！産まれるぞ！",
+                    17: "なんだ久保の代か",
+                    18: "また女装かよ。",
+                    19: "松葉小さかったな、、",
+                    20: "かったどー",
+                    21: "ゲーはーの床屋です",
+                    22: "ああオリベさんですね",
+                    23: "ホームレスの炊き出し中です",
+                    24: "なんだ久保か",
+                    25: "ライバルはやっぱり3人だな",
+                    26: "卒業式で俺が写真撮るの珍しいな",
+                    27: "村井デブだな。サンドウィッチマンか",
+                    28: "雑魚どもpart2",
+                    29: "木内じゃね",
+                    30: "さてこの中にはMVPが何人いるでしょう？"
+                }
+            },
+            any: {
+                prefix: "./photos/any_",
+                ext: ".jpg",
+                label: "何でも写真",
+                totalCount: 50,
+                defaultNote: "OB・OGや先生方の自由投稿ショット。",
+                notes: {
+                    1: "卒業後もそれぞれのフィールドで活躍中の近況ショット。",
+                    2: "趣味や旅先など、自由気ままなオフの一コマ。"
+                }
+            },
+            party: {
+                prefix: "./photos/party_",
+                ext: ".jpg",
+                label: "パーティー当日",
+                totalCount: 50,
+                defaultNote: "20周年記念OB会 当日のスナップ！",
+                notes: {
+                    1: "20周年OB会スタート直後、会場が一気に盛り上がった場面！",
+                    2: "期を越えて笑い声が絶えなかった歓談タイム。"
+                }
+            }
+        };
 
-        function renderAwards() {
-            const container = document.getElementById('awardsContainer');
-            container.innerHTML = '';
-            
-            awardData.forEach((d) => {
-                container.innerHTML += `
-                    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden hover:shadow-md transition group">
-                        <div class="aspect-square bg-slate-200 relative overflow-hidden">
-                            <img src="${d.img}" alt="表彰者" class="object-cover w-full h-full group-hover:scale-105 transition duration-500">
-                            <div class="absolute bottom-0 left-0 w-full bg-gradient-to-t from-black/70 to-transparent p-3">
-                                <div class="text-[10px] font-bold text-amber-400 mb-0.5"><i class="fa-solid fa-crown mr-1"></i>${d.title}</div>
-                                <div class="text-white font-bold text-sm truncate">${d.gen}期生 ${d.name}</div>
-                            </div>
-                        </div>
-                        <div class="p-4">
-                            <p class="text-xs text-slate-600 leading-relaxed">${d.desc}</p>
-                        </div>
+        function buildPhotoList(cat) {
+            const cfg = photoCategoryConfig[cat];
+            if (!cfg) return [];
+            return Array.from({ length: cfg.totalCount }, (_, i) => {
+                const num = i + 1;
+                const hasCustomNote = Object.prototype.hasOwnProperty.call(cfg.notes, num);
+                return {
+                    num,
+                    title: `${cfg.label} #${num}`,
+                    src: `${cfg.prefix}${num}${cfg.ext}`,
+                    note: hasCustomNote ? cfg.notes[num] : cfg.defaultNote
+                };
+            });
+        }
+
+        const photoCatalog = {
+            genkou: buildPhotoList("genkou"),
+            any: buildPhotoList("any"),
+            party: buildPhotoList("party")
+        };
+
+        let currentPhotoCat = "genkou";
+        let currentPhotoIndex = 0;
+
+        function updateCategoryBadges() {
+            Object.keys(photoCatalog).forEach(cat => {
+                const el = document.getElementById(`badge-${cat}`);
+                if (el) el.innerText = `(${photoCatalog[cat].length}枚)`;
+            });
+        }
+
+        function switchPhotoCategory(cat) {
+            if (!photoCatalog[cat]) return;
+            currentPhotoCat = cat;
+            currentPhotoIndex = 0;
+
+            document.querySelectorAll('.photo-tab').forEach(btn => {
+                const active = btn.getAttribute('data-cat') === cat;
+                btn.className = active
+                    ? "photo-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition bg-amber-500 text-white shadow-sm"
+                    : "photo-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition bg-white text-slate-700 border border-slate-200 hover:border-amber-400";
+            });
+
+            renderPhotoStage();
+            renderPhotoThumbs();
+        }
+
+        function renderPhotoStage() {
+            const list = photoCatalog[currentPhotoCat] || [];
+            const stage = document.getElementById('photoStage');
+            const counter = document.getElementById('photoCounter');
+            const jumpInput = document.getElementById('jumpPhotoInput');
+
+            if (list.length === 0) return;
+            currentPhotoIndex = Math.max(0, Math.min(currentPhotoIndex, list.length - 1));
+            const item = list[currentPhotoIndex];
+
+            [currentPhotoIndex - 1, currentPhotoIndex + 1].forEach(idx => {
+                if (list[idx]) {
+                    const preload = new Image();
+                    preload.src = list[idx].src;
+                }
+            });
+
+            const noteHtml = item.note
+                ? `<p class="text-xs sm:text-sm text-slate-700 mt-2.5 text-center max-w-2xl leading-relaxed font-medium">${item.note}</p>`
+                : '';
+
+            stage.innerHTML = `
+                <div onclick="openLightboxFromGallery()" title="タップで拡大" class="w-full max-w-2xl aspect-[16/10] bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden flex items-center justify-center relative cursor-zoom-in group">
+                    <img src="${item.src}" alt="${item.title}" class="w-full h-full object-contain group-hover:scale-[1.01] transition">
+                    <div class="hidden flex-col items-center justify-center text-center p-6 text-slate-400">
+                        <i class="fa-regular fa-image text-4xl mb-2 text-amber-400"></i>
+                        <div class="text-sm font-bold text-slate-600">${item.title}</div>
+                        <div class="text-xs mt-1">画像未配置：<code>${item.src}</code> を追加すると表示されます</div>
                     </div>
-                `;
+                    <span class="absolute bottom-2.5 right-2.5 bg-black/60 text-white text-[11px] font-bold px-2.5 py-1 rounded-full pointer-events-none">
+                        <i class="fa-solid fa-magnifying-glass-plus mr-1"></i>タップで拡大
+                    </span>
+                </div>
+                ${noteHtml}
+            `;
+
+            counter.innerText = `${currentPhotoIndex + 1} / ${list.length}`;
+            jumpInput.max = list.length;
+            jumpInput.placeholder = String(currentPhotoIndex + 1);
+
+            document.getElementById('prevPhotoBtn').disabled = currentPhotoIndex === 0;
+            document.getElementById('nextPhotoBtn').disabled = currentPhotoIndex === list.length - 1;
+            document.getElementById('prevPhotoBtn').classList.toggle('opacity-40', currentPhotoIndex === 0);
+            document.getElementById('nextPhotoBtn').classList.toggle('opacity-40', currentPhotoIndex === list.length - 1);
+
+            document.querySelectorAll('.photo-thumb-btn').forEach((btn, idx) => {
+                const active = idx === currentPhotoIndex;
+                btn.classList.toggle('ring-2', active);
+                btn.classList.toggle('ring-amber-500', active);
+                btn.classList.toggle('opacity-100', active);
+                btn.classList.toggle('opacity-60', !active);
+                if (active) {
+                    btn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+                }
+            });
+        }
+
+        function renderPhotoThumbs() {
+            const list = photoCatalog[currentPhotoCat] || [];
+            const strip = document.getElementById('photoThumbStrip');
+            strip.innerHTML = list.map((item, i) => `
+                <button type="button" onclick="goToPhoto(${i})" class="photo-thumb-btn relative w-16 h-12 sm:w-20 sm:h-14 rounded-lg overflow-hidden bg-slate-200 border border-slate-300 shrink-0 transition ${i === currentPhotoIndex ? 'ring-2 ring-amber-500 opacity-100' : 'opacity-60 hover:opacity-90'}">
+                    <img src="${item.src}" loading="lazy" alt="${item.title}" class="w-full h-full object-cover" onerror="this.style.display='none';">
+                    <span class="absolute bottom-0.5 right-1 text-[9px] font-bold bg-black/60 text-white px-1 rounded">${item.num}</span>
+                </button>
+            `).join('');
+        }
+
+        function goToPhoto(index) {
+            const list = photoCatalog[currentPhotoCat] || [];
+            if (index < 0 || index >= list.length) return;
+            currentPhotoIndex = index;
+            renderPhotoStage();
+        }
+
+        function jumpToInputPhoto() {
+            const input = document.getElementById('jumpPhotoInput');
+            const num = parseInt(input.value, 10);
+            if (!isNaN(num)) {
+                goToPhoto(num - 1);
+                input.value = '';
+            }
+        }
+
+        function prevPhoto() {
+            goToPhoto(currentPhotoIndex - 1);
+        }
+
+        function nextPhoto() {
+            goToPhoto(currentPhotoIndex + 1);
+        }
+
+        function initPhotoSwipe() {
+            const viewport = document.getElementById('photoViewport');
+            const stage = document.getElementById('photoStage');
+            let startX = 0;
+            let deltaX = 0;
+            let dragging = false;
+
+            const onStart = (x) => {
+                startX = x;
+                deltaX = 0;
+                dragging = true;
+                stage.style.transition = 'none';
+            };
+
+            const onMove = (x) => {
+                if (!dragging) return;
+                deltaX = x - startX;
+                stage.style.transform = `translateX(${deltaX * 0.6}px)`;
+            };
+
+            const onEnd = () => {
+                if (!dragging) return;
+                dragging = false;
+                stage.style.transition = 'transform 0.25s cubic-bezier(0.22, 1, 0.36, 1)';
+                stage.style.transform = 'translateX(0px)';
+
+                const threshold = (viewport.clientWidth || 300) * 0.16;
+                if (deltaX < -threshold) {
+                    nextPhoto();
+                } else if (deltaX > threshold) {
+                    prevPhoto();
+                }
+            };
+
+            viewport.addEventListener('touchstart', (e) => onStart(e.touches[0].clientX), { passive: true });
+            viewport.addEventListener('touchmove', (e) => onMove(e.touches[0].clientX), { passive: true });
+            viewport.addEventListener('touchend', onEnd);
+
+            viewport.addEventListener('mousedown', (e) => onStart(e.clientX));
+            window.addEventListener('mousemove', (e) => onMove(e.clientX));
+            window.addEventListener('mouseup', onEnd);
+        }
+
+        // -----------------------
+        // 写真拡大モーダル（ライトボックス）
+        // -----------------------
+        let lightboxGalleryMode = false;
+
+        function openLightbox(src, metaText, captionText, isGallery = false) {
+            const modal = document.getElementById('lightboxModal');
+            const img = document.getElementById('lightboxImg');
+            const meta = document.getElementById('lightboxMeta');
+            const cap = document.getElementById('lightboxCaption');
+            const prevBtn = document.getElementById('lbPrevBtn');
+            const nextBtn = document.getElementById('lbNextBtn');
+
+            lightboxGalleryMode = isGallery;
+            img.src = src;
+            img.alt = metaText || '拡大写真';
+            meta.innerText = metaText || '';
+            cap.innerText = captionText || '';
+
+            const list = photoCatalog[currentPhotoCat] || [];
+            const showArrows = isGallery && list.length > 1;
+            prevBtn.classList.toggle('sm:flex', showArrows);
+            nextBtn.classList.toggle('sm:flex', showArrows);
+            prevBtn.classList.toggle('hidden', !showArrows);
+            nextBtn.classList.toggle('hidden', !showArrows);
+
+            modal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function openLightboxFromGallery() {
+            const list = photoCatalog[currentPhotoCat] || [];
+            const item = list[currentPhotoIndex];
+            if (!item) return;
+            openLightbox(item.src, `${item.title} (${currentPhotoIndex + 1} / ${list.length})`, item.note, true);
+        }
+
+        function lightboxStep(delta) {
+            if (!lightboxGalleryMode) return;
+            const list = photoCatalog[currentPhotoCat] || [];
+            const nextIdx = currentPhotoIndex + delta;
+            if (nextIdx < 0 || nextIdx >= list.length) return;
+            currentPhotoIndex = nextIdx;
+            renderPhotoStage();
+            openLightboxFromGallery();
+        }
+
+        function closeLightbox() {
+            const modal = document.getElementById('lightboxModal');
+            modal.classList.add('hidden');
+            document.body.style.overflow = '';
+            lightboxGalleryMode = false;
+        }
+
+        function handleLightboxBackdropClick(e) {
+            if (e.target.id === 'lightboxModal') {
+                closeLightbox();
+            }
+        }
+
+        function initLightboxControls() {
+            const stage = document.getElementById('lightboxStage');
+            let lbStartX = 0;
+            let lbDeltaX = 0;
+            let lbDragging = false;
+
+            stage.addEventListener('touchstart', (e) => {
+                lbStartX = e.touches[0].clientX;
+                lbDeltaX = 0;
+                lbDragging = true;
+            }, { passive: true });
+
+            stage.addEventListener('touchmove', (e) => {
+                if (!lbDragging) return;
+                lbDeltaX = e.touches[0].clientX - lbStartX;
+            }, { passive: true });
+
+            stage.addEventListener('touchend', () => {
+                if (!lbDragging) return;
+                lbDragging = false;
+                if (!lightboxGalleryMode) return;
+                if (lbDeltaX < -50) lightboxStep(1);
+                if (lbDeltaX > 50) lightboxStep(-1);
+            });
+
+            document.addEventListener('keydown', (e) => {
+                const modal = document.getElementById('lightboxModal');
+                if (modal.classList.contains('hidden')) return;
+                if (e.key === 'Escape') closeLightbox();
+                if (lightboxGalleryMode && e.key === 'ArrowRight') lightboxStep(1);
+                if (lightboxGalleryMode && e.key === 'ArrowLeft') lightboxStep(-1);
             });
         }
 
         // -----------------------
-        // 年表アコーディオン
+        // パーティー表彰式 (横スクロール・スナップ対応・10部門・コメントなし)
         // -----------------------
-        const timelineData = [
-            { y: 2006, g: "1期生", txt: "PS3・Wii発売。「MHP2」大ヒット！" }, 
-            { y: 2007, g: "2期生", txt: "「スマブラX」「ドラゴンクエストソード」発売" }, 
-            { y: 2008, g: "3期生", txt: "「モンスターハンターポータブル 2nd G」発売" },
-            { y: 2009, g: "4期生", txt: "「ドラゴンクエストIX」すれちがい通信ブーム" },
-            { y: 2010, g: "5期生", txt: "ニンテンドー3DS発売（2011年2月）" },
-            { y: 2011, g: "6期生", txt: "PS Vita発売。「パズドラ」リリースでスマホゲーム大躍進！" }, 
-            { y: 2012, g: "7期生", txt: "「とびだせ どうぶつの森」大ヒット" },
-            { y: 2013, g: "8期生", txt: "「艦これ」開始、PS4国内発売（2014年2月）" },
-            { y: 2014, g: "9期生", txt: "「妖怪ウォッチ2」発売、社会現象に" },
-            { y: 2015, g: "10期生", txt: "「スプラトゥーン」「Fallout 4」発売" },
-            { y: 2016, g: "11期生", txt: "「ポケモンGO」配信。Switch＆「ゼルダBotW」発売（2017年3月）" },
-            { y: 2017, g: "12期生", txt: "「モンスターハンター：ワールド」発売（2018年1月）" },
-            { y: 2018, g: "13期生", txt: "「大乱闘スマッシュブラザーズ SPECIAL」発売" },
-            { y: 2019, g: "14期生", txt: "リングフィット発売。「あつ森」大ヒット（2020年3月）" },
-            { y: 2020, g: "15期生", txt: "PS5発売。「ウマ娘」リリース（2021年2月）" },
-            { y: 2021, g: "16期生", txt: "「エルデンリング」発売（2022年2月）" },
-            { y: 2022, g: "17期生", txt: "「スプラトゥーン3」発売。Steam等でPCゲーム市場が拡大" },
-            { y: 2023, g: "18期生", txt: "「ゼルダの伝説 ティアーズ オブ ザ キングダム」発売" },
-            { y: 2026, g: "20周年", txt: "ゲーム企画科 設立20周年！記念OB会開催！" }
+        const ceremonyAwardsList = [
+            "TopOfGoldenAge",
+            "DawnOfCR",
+            "MemoryOfTitleMake",
+            "Peracon",
+            "BestOfRespect",
+            "TheConfidenceMan_",
+            "PrideOfCR",
+            "FaithOfCR",
+            "QweenOfCR",
+            "BestOfNemesis"
         ];
 
-        function renderTimeline() {
-            const container = document.getElementById('timelineContainer');
-            timelineData.forEach((d, idx) => {
-                const is20th = d.y === 2026;
-                container.innerHTML += `
-                    <div class="border-b border-slate-200 last:border-0">
-                        <button onclick="toggleTimeline(${idx})" class="w-full text-left py-3 px-2 flex items-center justify-between hover:bg-slate-100/50 transition rounded-lg">
-                            <div class="flex items-center gap-4">
-                                <span id="year-${idx}" class="timeline-year w-20 flex-shrink-0 text-slate-600 font-bold ${is20th ? 'text-amber-600' : ''}">${d.y}年</span>
-                                <span class="text-xs ${is20th ? 'bg-amber-500 text-white font-bold px-2 py-0.5 rounded' : 'text-slate-500'}">${d.g}</span>
+        const ceremonyData = ceremonyAwardsList.map((awardName, i) => {
+            const num = i + 1;
+            return {
+                id: `ceremony_${num}`,
+                num,
+                awardName,
+                recipient: "受賞者名（〇期生）",
+                hypeImg: `./photos/ceremony_hype_${num}.jpg`,
+                hypeCaption: "発表直前！会場のボルテージが最高潮に",
+                awardImg: `./photos/ceremony_award_${num}.jpg`,
+                awardCaption: "表彰の瞬間！大きな拍手に包まれました"
+            };
+        });
+
+        const ceremonyViewState = {};
+        let currentCeremonyIndex = 0;
+
+        function setCeremonyPhotoMode(id, mode) {
+            ceremonyViewState[id] = mode;
+            renderCeremony();
+        }
+
+        function goToCeremonyIndex(index) {
+            const container = document.getElementById('ceremonyContainer');
+            if (!container) return;
+            const clamped = Math.max(0, Math.min(index, ceremonyData.length - 1));
+            const targetCard = document.getElementById(`card-ceremony_${clamped + 1}`);
+            if (targetCard) {
+                container.scrollTo({
+                    left: targetCard.offsetLeft - container.offsetLeft,
+                    behavior: 'smooth'
+                });
+            }
+            currentCeremonyIndex = clamped;
+            updateCeremonyIndicator();
+        }
+
+        function stepCeremony(delta) {
+            goToCeremonyIndex(currentCeremonyIndex + delta);
+        }
+
+        function handleCeremonyScroll() {
+            const container = document.getElementById('ceremonyContainer');
+            if (!container) return;
+            const cards = ceremonyData.map(item => document.getElementById(`card-${item.id}`));
+            let closestIdx = 0;
+            let minDiff = Infinity;
+            cards.forEach((card, idx) => {
+                if (!card) return;
+                const diff = Math.abs((card.offsetLeft - container.offsetLeft) - container.scrollLeft);
+                if (diff < minDiff) {
+                    minDiff = diff;
+                    closestIdx = idx;
+                }
+            });
+            if (closestIdx !== currentCeremonyIndex) {
+                currentCeremonyIndex = closestIdx;
+                updateCeremonyIndicator();
+            }
+        }
+
+        function updateCeremonyIndicator() {
+            const counter = document.getElementById('ceremonyCounter');
+            if (counter) {
+                counter.innerText = `${currentCeremonyIndex + 1} / ${ceremonyData.length} 部門`;
+            }
+
+            const prevBtn = document.getElementById('ceremonyPrevBtn');
+            const nextBtn = document.getElementById('ceremonyNextBtn');
+            if (prevBtn) {
+                prevBtn.disabled = currentCeremonyIndex === 0;
+                prevBtn.classList.toggle('opacity-40', currentCeremonyIndex === 0);
+            }
+            if (nextBtn) {
+                nextBtn.disabled = currentCeremonyIndex === ceremonyData.length - 1;
+                nextBtn.classList.toggle('opacity-40', currentCeremonyIndex === ceremonyData.length - 1);
+            }
+
+            document.querySelectorAll('.ceremony-nav-btn').forEach((btn, idx) => {
+                const active = idx === currentCeremonyIndex;
+                btn.className = active
+                    ? "ceremony-nav-btn shrink-0 px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold bg-amber-500 text-white shadow-sm transition"
+                    : "ceremony-nav-btn shrink-0 px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold bg-white text-slate-700 border border-amber-200 hover:bg-amber-50 hover:border-amber-400 transition shadow-sm";
+                if (active) {
+                    btn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+                }
+            });
+        }
+
+        function openCeremonyLightbox(id) {
+            const item = ceremonyData.find(d => d.id === id);
+            if (!item) return;
+            const isHype = (ceremonyViewState[id] || 'hype') === 'hype';
+            const imgSrc = isHype ? item.hypeImg : item.awardImg;
+            const cap = isHype ? item.hypeCaption : item.awardCaption;
+            openLightbox(imgSrc, `${item.awardName} - ${item.recipient}`, cap, false);
+        }
+
+        function renderCeremonyNav() {
+            const nav = document.getElementById('ceremonyNav');
+            if (!nav) return;
+            nav.innerHTML = ceremonyData.map((item, idx) => `
+                <button type="button" onclick="goToCeremonyIndex(${idx})" class="ceremony-nav-btn shrink-0 px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold ${idx === currentCeremonyIndex ? 'bg-amber-500 text-white shadow-sm' : 'bg-white text-slate-700 border border-amber-200 hover:bg-amber-50 hover:border-amber-400 shadow-sm'} transition">
+                    <span class="${idx === currentCeremonyIndex ? 'text-white/90' : 'text-amber-600'} mr-1">#${item.num}</span>${item.awardName}
+                </button>
+            `).join('');
+        }
+
+        function renderCeremony() {
+            const container = document.getElementById('ceremonyContainer');
+            if (!container) return;
+
+            container.innerHTML = ceremonyData.map((item) => {
+                const mode = ceremonyViewState[item.id] || 'hype';
+                const isHype = mode === 'hype';
+                const currentImg = isHype ? item.hypeImg : item.awardImg;
+                const currentCap = isHype ? item.hypeCaption : item.awardCaption;
+
+                return `
+                    <div id="card-${item.id}" class="w-full shrink-0 snap-center bg-white rounded-2xl border border-amber-200 shadow-sm p-5 sm:p-6 space-y-5">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-3">
+                            <div>
+                                <div class="flex items-center gap-2 flex-wrap">
+                                    <span class="text-[11px] font-bold text-white bg-amber-500 px-2 py-0.5 rounded-full">AWARD #${item.num}</span>
+                                    <span class="text-xs sm:text-sm font-black text-amber-700 bg-amber-100 px-2.5 py-0.5 rounded-full">
+                                        <i class="fa-solid fa-crown mr-1"></i>${item.awardName}
+                                    </span>
+                                </div>
+                                <h3 class="text-lg font-bold text-slate-800 mt-1.5">${item.recipient}</h3>
                             </div>
-                            <i id="icon-${idx}" class="fa-solid fa-chevron-down text-slate-400 text-xs transition-transform duration-300"></i>
-                        </button>
-                        <div id="content-${idx}" class="timeline-content pl-24 pr-4 pb-2">
-                            <p class="text-sm text-slate-700 border-l-2 border-amber-400 pl-3 py-1 bg-amber-50 rounded-r">${d.txt}</p>
+                            <div class="flex gap-2 shrink-0">
+                                <button type="button" onclick="setCeremonyPhotoMode('${item.id}', 'hype')" class="px-3 py-1.5 rounded-lg text-xs font-bold transition ${isHype ? 'bg-amber-500 text-white shadow-sm' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'}">
+                                    <i class="fa-solid fa-fire mr-1"></i>盛り上がる前
+                                </button>
+                                <button type="button" onclick="setCeremonyPhotoMode('${item.id}', 'award')" class="px-3 py-1.5 rounded-lg text-xs font-bold transition ${!isHype ? 'bg-amber-500 text-white shadow-sm' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'}">
+                                    <i class="fa-solid fa-trophy mr-1"></i>表彰時写真
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="max-w-2xl mx-auto space-y-2">
+                            <div onclick="openCeremonyLightbox('${item.id}')" title="タップで拡大" class="aspect-[16/10] bg-slate-100 rounded-xl border border-slate-200 overflow-hidden flex items-center justify-center relative cursor-zoom-in group">
+                                <img src="${currentImg}" alt="${item.awardName}" class="w-full h-full object-contain group-hover:scale-[1.01] transition">
+                                <div class="hidden flex-col items-center justify-center text-center p-4 text-slate-400">
+                                    <i class="fa-regular fa-image text-3xl mb-1.5 text-amber-400"></i>
+                                    <div class="text-xs font-bold text-slate-600">${isHype ? '盛り上がる前画像' : '表彰時写真'}</div>
+                                    <div class="text-[11px] mt-0.5"><code>${currentImg}</code> を配置</div>
+                                </div>
+                                <span class="absolute bottom-2 right-2 bg-black/60 text-white text-[10px] font-bold px-2 py-0.5 rounded-full pointer-events-none">
+                                    <i class="fa-solid fa-magnifying-glass-plus mr-1"></i>拡大
+                                </span>
+                            </div>
+                            <p class="text-xs text-slate-500 text-center font-medium">${currentCap}</p>
                         </div>
                     </div>
                 `;
-            });
-        }
+            }).join('');
 
-        function toggleTimeline(id) {
-            const content = document.getElementById('content-' + id);
-            const year = document.getElementById('year-' + id);
-            const icon = document.getElementById('icon-' + id);
-            const isOpen = content.classList.contains('open');
-            
-            document.querySelectorAll('.timeline-content').forEach(el => el.classList.remove('open'));
-            document.querySelectorAll('.timeline-year').forEach(el => el.classList.remove('active'));
-            document.querySelectorAll('[id^="icon"]').forEach(el => el.style.transform = 'rotate(0deg)');
-
-            if(!isOpen) {
-                content.classList.add('open');
-                year.classList.add('active');
-                icon.style.transform = 'rotate(180deg)';
-            }
-        }
-
-        // -----------------------
-        // 寄せ書きボード
-        // -----------------------
-        let messages = [];
-
-        function loadMessages() {
-            try {
-                const saved = localStorage.getItem('ob_messages');
-                messages = saved ? JSON.parse(saved) : [];
-            } catch (e) {
-                messages = [];
-            }
-            renderMessages();
-        }
-
-        function addMessage() {
-            const gen = document.getElementById('msgGen').value.trim();
-            const name = document.getElementById('msgName').value.trim();
-            const text = document.getElementById('msgText').value.trim();
-            
-            if(!name || !text) return alert("お名前とメッセージは入力必須です。");
-            
-            messages.push({ 
-                id: Date.now(), 
-                gen: gen ? `${gen}期生` : "期生不明", 
-                name: name, 
-                text: text 
-            });
-            
-            document.getElementById('msgGen').value = '';
-            document.getElementById('msgName').value = '';
-            document.getElementById('msgText').value = '';
-            
-            localStorage.setItem('ob_messages', JSON.stringify(messages));
-            renderMessages();
-        }
-
-        function renderMessages() {
-            const list = document.getElementById('messagesList');
-            list.innerHTML = '';
-            if(messages.length === 0) {
-                list.innerHTML = '<p class="text-center text-slate-400 text-sm mt-10">まだメッセージはありません。感想を一番乗りで書き込みましょう！</p>';
-                return;
-            }
-            messages.forEach(m => {
-                list.innerHTML += `
-                    <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
-                        <div class="flex items-center gap-2 mb-1.5">
-                            <span class="text-[10px] font-bold text-amber-700 bg-amber-100 px-1.5 py-0.5 rounded">${m.gen}</span>
-                            <span class="font-bold text-slate-700 text-xs">${m.name}</span>
-                        </div>
-                        <p class="text-sm text-slate-600 leading-relaxed">${m.text}</p>
-                    </div>
-                `;
-            });
-            list.scrollTop = list.scrollHeight;
+            updateCeremonyIndicator();
         }
 
         // -----------------------
@@ -672,9 +1081,13 @@
         // -----------------------
         window.addEventListener('DOMContentLoaded', () => {
             loadParticipants();
-            renderAwards();
-            renderTimeline();
-            loadMessages();
+            updateCategoryBadges();
+            renderPhotoStage();
+            renderPhotoThumbs();
+            initPhotoSwipe();
+            initLightboxControls();
+            renderCeremonyNav();
+            renderCeremony();
         });
     </script>
 </body>
